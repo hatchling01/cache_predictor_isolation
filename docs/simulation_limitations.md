@@ -1,0 +1,17 @@
+# Simulation scope and limitations
+
+Stage 0 uses execution-driven X86 O3 timing simulation and classic caches. These tests validate infrastructure; they do not establish the research hypothesis, hardware accuracy, isolation effectiveness, security, or novelty.
+
+Syscall emulation runs user code with gem5 syscall handlers (`src/sim/syscall_emul.cc` and X86 Linux syscall tables). There is no simulated Linux scheduler executing kernel context-switch code. ThreadID is a simulator hardware-thread identifier, not a security domain, process ASID or OS task identity. `ThreadContext::contextId()` and request task IDs similarly do not automatically partition predictor tables. Suspending a thread or loading another process is not an OS context switch. Separate cold-start simulator invocations cannot measure retained cross-process predictor/cache state.
+
+For realistic Linux context switches, interrupts, kernel execution, address-space changes and isolation instructions, later stages need full-system Linux with supported kernel/disk resources, or an explicitly specified and validated domain-transition model. Full-system boot, checkpoints and benchmark ROIs add substantial setup and computational costs. Stage 0 does not implement such transitions.
+
+Source inspection shows instruction-cache requests can be sent while older branches are unresolved. Classic caches perform hit metadata updates and allocate cache fills without a branch-commit test. Squashing the fetch consumer does not reverse already performed cache state changes. A wrong-path response may be discarded at the CPU after its cache effects. Whether a particular request fills before branch resolution depends on timing; a request issued before resolution can also complete after squash. This establishes a possible source path, not a measured pollution rate.
+
+Existing aggregate fetch, cache, branch and squash statistics do not join a fill or replacement update to the eventually correct/wrong path of its originating instruction. `INST_FETCH` distinguishes instruction traffic, not wrong-path execution. Prefetch versus demand classification is also not speculative versus committed classification. Squashed response counts omit responses received before squash and do not count all speculative fills or LRU touches.
+
+Later instrumentation must propagate dynamic request/domain/epoch identity, handle MSHR merging and requests that serve multiple consumers, classify eventual branch ancestry, record issue/fill/squash/retirement times, and count insertion, eviction and replacement-metadata events separately. No C++ changes are made in Stage 0.
+
+The baseline's whole-process counters include static libc initialization and termination, cold caches and all validation loops. No warmup/ROI subtraction is claimed. All cache MPKI uses architectural retired instructions; micro-op IPC counters may have a different denominator and must be labeled. Host elapsed time and memory use are separate from simulated cycles and never serve as architectural performance results. The 3 GHz clock is rounded to integer simulator ticks; verify its actual period in config.json.
+
+SE syscall warnings must be inspected per run. Ignored calls can affect correctness for more complex applications even if a simple validation program exits normally. Static X86-64 compilation reduces loader dependencies but does not prove full syscall compatibility. Hardware vector/ISA features are deliberately constrained by compiler flags.

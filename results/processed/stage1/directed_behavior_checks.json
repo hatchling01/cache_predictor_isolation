@@ -1,0 +1,605 @@
+{
+  "checks": {
+    "A_predictable_less_branch_mpki_than_B": true,
+    "B_conditional_branches_present": true,
+    "C_distinct_paths_fetched_in_roi": true,
+    "D_exceeds_l1i_instruction_capacity": true,
+    "E_same_set_conflict_evictions_observed": true,
+    "F_wrong_associated_roi_activity": true,
+    "G_multiple_distinct_unresolved_branch_ancestors": false,
+    "H_useful_path_reuse_after_speculative_recovery": false
+  },
+  "all_passed": false,
+  "conditional_jumps_in_kernel": 14,
+  "symbols": {
+    "kernel": {
+      "address": 4205040,
+      "bytes": 657
+    },
+    "path0": {
+      "address": 4206592,
+      "bytes": 28
+    },
+    "path1": {
+      "address": 4206656,
+      "bytes": 28
+    },
+    "path2": {
+      "address": 4206720,
+      "bytes": 28
+    },
+    "path3": {
+      "address": 4206784,
+      "bytes": 28
+    },
+    "path4": {
+      "address": 4206848,
+      "bytes": 28
+    },
+    "path5": {
+      "address": 4206912,
+      "bytes": 28
+    },
+    "path6": {
+      "address": 4206976,
+      "bytes": 28
+    },
+    "path7": {
+      "address": 4207040,
+      "bytes": 28
+    },
+    "path8": {
+      "address": 4207104,
+      "bytes": 28
+    },
+    "path9": {
+      "address": 4207168,
+      "bytes": 28
+    },
+    "path10": {
+      "address": 4207232,
+      "bytes": 28
+    },
+    "path11": {
+      "address": 4207296,
+      "bytes": 28
+    },
+    "path12": {
+      "address": 4207360,
+      "bytes": 28
+    },
+    "path13": {
+      "address": 4207424,
+      "bytes": 28
+    },
+    "path14": {
+      "address": 4207488,
+      "bytes": 28
+    },
+    "path15": {
+      "address": 4207552,
+      "bytes": 28
+    },
+    "capacity0": {
+      "address": 4207616,
+      "bytes": 1012
+    },
+    "capacity1": {
+      "address": 4208640,
+      "bytes": 1012
+    },
+    "capacity2": {
+      "address": 4209664,
+      "bytes": 1012
+    },
+    "capacity3": {
+      "address": 4210688,
+      "bytes": 1012
+    },
+    "capacity4": {
+      "address": 4211712,
+      "bytes": 1012
+    },
+    "capacity5": {
+      "address": 4212736,
+      "bytes": 1012
+    },
+    "capacity6": {
+      "address": 4213760,
+      "bytes": 1012
+    },
+    "capacity7": {
+      "address": 4214784,
+      "bytes": 1012
+    },
+    "capacity8": {
+      "address": 4215808,
+      "bytes": 1012
+    },
+    "capacity9": {
+      "address": 4216832,
+      "bytes": 1012
+    },
+    "capacity10": {
+      "address": 4217856,
+      "bytes": 1012
+    },
+    "capacity11": {
+      "address": 4218880,
+      "bytes": 1012
+    },
+    "capacity12": {
+      "address": 4219904,
+      "bytes": 1012
+    },
+    "capacity13": {
+      "address": 4220928,
+      "bytes": 1012
+    },
+    "capacity14": {
+      "address": 4221952,
+      "bytes": 1012
+    },
+    "capacity15": {
+      "address": 4222976,
+      "bytes": 1012
+    },
+    "capacity16": {
+      "address": 4224000,
+      "bytes": 1012
+    },
+    "capacity17": {
+      "address": 4225024,
+      "bytes": 1012
+    },
+    "capacity18": {
+      "address": 4226048,
+      "bytes": 1012
+    },
+    "capacity19": {
+      "address": 4227072,
+      "bytes": 1012
+    },
+    "capacity20": {
+      "address": 4228096,
+      "bytes": 1012
+    },
+    "capacity21": {
+      "address": 4229120,
+      "bytes": 1012
+    },
+    "capacity22": {
+      "address": 4230144,
+      "bytes": 1012
+    },
+    "capacity23": {
+      "address": 4231168,
+      "bytes": 1012
+    },
+    "capacity24": {
+      "address": 4232192,
+      "bytes": 1012
+    },
+    "capacity25": {
+      "address": 4233216,
+      "bytes": 1012
+    },
+    "capacity26": {
+      "address": 4234240,
+      "bytes": 1012
+    },
+    "capacity27": {
+      "address": 4235264,
+      "bytes": 1012
+    },
+    "capacity28": {
+      "address": 4236288,
+      "bytes": 1012
+    },
+    "capacity29": {
+      "address": 4237312,
+      "bytes": 1012
+    },
+    "capacity30": {
+      "address": 4238336,
+      "bytes": 1012
+    },
+    "capacity31": {
+      "address": 4239360,
+      "bytes": 1012
+    },
+    "capacity32": {
+      "address": 4240384,
+      "bytes": 1012
+    },
+    "capacity33": {
+      "address": 4241408,
+      "bytes": 1012
+    },
+    "capacity34": {
+      "address": 4242432,
+      "bytes": 1012
+    },
+    "capacity35": {
+      "address": 4243456,
+      "bytes": 1012
+    },
+    "capacity36": {
+      "address": 4244480,
+      "bytes": 1012
+    },
+    "capacity37": {
+      "address": 4245504,
+      "bytes": 1012
+    },
+    "capacity38": {
+      "address": 4246528,
+      "bytes": 1012
+    },
+    "capacity39": {
+      "address": 4247552,
+      "bytes": 1012
+    },
+    "capacity40": {
+      "address": 4248576,
+      "bytes": 1012
+    },
+    "capacity41": {
+      "address": 4249600,
+      "bytes": 1012
+    },
+    "capacity42": {
+      "address": 4250624,
+      "bytes": 1012
+    },
+    "capacity43": {
+      "address": 4251648,
+      "bytes": 1012
+    },
+    "capacity44": {
+      "address": 4252672,
+      "bytes": 1012
+    },
+    "capacity45": {
+      "address": 4253696,
+      "bytes": 1012
+    },
+    "capacity46": {
+      "address": 4254720,
+      "bytes": 1012
+    },
+    "capacity47": {
+      "address": 4255744,
+      "bytes": 1012
+    },
+    "capacity48": {
+      "address": 4256768,
+      "bytes": 1012
+    },
+    "capacity49": {
+      "address": 4257792,
+      "bytes": 1012
+    },
+    "capacity50": {
+      "address": 4258816,
+      "bytes": 1012
+    },
+    "capacity51": {
+      "address": 4259840,
+      "bytes": 1012
+    },
+    "capacity52": {
+      "address": 4260864,
+      "bytes": 1012
+    },
+    "capacity53": {
+      "address": 4261888,
+      "bytes": 1012
+    },
+    "capacity54": {
+      "address": 4262912,
+      "bytes": 1012
+    },
+    "capacity55": {
+      "address": 4263936,
+      "bytes": 1012
+    },
+    "capacity56": {
+      "address": 4264960,
+      "bytes": 1012
+    },
+    "capacity57": {
+      "address": 4265984,
+      "bytes": 1012
+    },
+    "capacity58": {
+      "address": 4267008,
+      "bytes": 1012
+    },
+    "capacity59": {
+      "address": 4268032,
+      "bytes": 1012
+    },
+    "capacity60": {
+      "address": 4269056,
+      "bytes": 1012
+    },
+    "capacity61": {
+      "address": 4270080,
+      "bytes": 1012
+    },
+    "capacity62": {
+      "address": 4271104,
+      "bytes": 1012
+    },
+    "capacity63": {
+      "address": 4272128,
+      "bytes": 1012
+    },
+    "conflict0": {
+      "address": 4276224,
+      "bytes": 36
+    },
+    "conflict1": {
+      "address": 4280320,
+      "bytes": 36
+    },
+    "conflict2": {
+      "address": 4284416,
+      "bytes": 36
+    },
+    "conflict3": {
+      "address": 4288512,
+      "bytes": 36
+    },
+    "conflict4": {
+      "address": 4292608,
+      "bytes": 36
+    },
+    "conflict5": {
+      "address": 4296704,
+      "bytes": 36
+    },
+    "conflict6": {
+      "address": 4300800,
+      "bytes": 36
+    },
+    "conflict7": {
+      "address": 4304896,
+      "bytes": 36
+    },
+    "conflict8": {
+      "address": 4308992,
+      "bytes": 36
+    },
+    "spill0": {
+      "address": 4313088,
+      "bytes": 4100
+    },
+    "spill1": {
+      "address": 4321280,
+      "bytes": 4100
+    }
+  },
+  "cases": {
+    "A": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 24757
+      },
+      "roi_capacity_distinct_64B_lines": 0,
+      "roi_conflict_set0_valid_evictions": 0,
+      "roi_max_unresolved_at_kernel_prediction": 5,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 2,
+      "roi_kernel_recoveries": 39,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    },
+    "B": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 37629
+      },
+      "roi_capacity_distinct_64B_lines": 0,
+      "roi_conflict_set0_valid_evictions": 0,
+      "roi_max_unresolved_at_kernel_prediction": 5,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 2,
+      "roi_kernel_recoveries": 4124,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    },
+    "C": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 42503,
+        "path0": 6693,
+        "path8": 5606
+      },
+      "roi_capacity_distinct_64B_lines": 0,
+      "roi_conflict_set0_valid_evictions": 0,
+      "roi_max_unresolved_at_kernel_prediction": 5,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 2,
+      "roi_kernel_recoveries": 4111,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    },
+    "D": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 827,
+        "capacity0": 192,
+        "capacity1": 192,
+        "capacity2": 203,
+        "capacity63": 204,
+        "capacity3": 204,
+        "capacity60": 216,
+        "capacity4": 204,
+        "capacity61": 204,
+        "capacity5": 204,
+        "capacity62": 204,
+        "capacity6": 204,
+        "capacity7": 204,
+        "capacity8": 204,
+        "capacity9": 204,
+        "capacity10": 204,
+        "capacity11": 204,
+        "capacity12": 204,
+        "capacity13": 204,
+        "capacity14": 204,
+        "capacity15": 204,
+        "capacity16": 204,
+        "capacity17": 204,
+        "capacity18": 204,
+        "capacity19": 204,
+        "capacity20": 204,
+        "capacity21": 204,
+        "capacity22": 204,
+        "capacity23": 204,
+        "capacity24": 204,
+        "capacity25": 204,
+        "capacity26": 204,
+        "capacity27": 204,
+        "capacity28": 204,
+        "capacity29": 204,
+        "capacity30": 204,
+        "capacity31": 204,
+        "capacity32": 204,
+        "capacity33": 204,
+        "capacity34": 204,
+        "capacity35": 204,
+        "capacity36": 204,
+        "capacity37": 204,
+        "capacity38": 204,
+        "capacity39": 204,
+        "capacity40": 204,
+        "capacity41": 204,
+        "capacity42": 204,
+        "capacity43": 204,
+        "capacity44": 204,
+        "capacity45": 204,
+        "capacity46": 204,
+        "capacity47": 204,
+        "capacity48": 204,
+        "capacity49": 204,
+        "capacity50": 204,
+        "capacity51": 204,
+        "capacity52": 204,
+        "capacity53": 204,
+        "capacity54": 204,
+        "capacity55": 204,
+        "capacity56": 204,
+        "capacity57": 204,
+        "capacity58": 204,
+        "capacity59": 204
+      },
+      "roi_capacity_distinct_64B_lines": 1024,
+      "roi_conflict_set0_valid_evictions": 0,
+      "roi_max_unresolved_at_kernel_prediction": 5,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 2,
+      "roi_kernel_recoveries": 761,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    },
+    "E": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 1414,
+        "conflict0": 128,
+        "conflict1": 128,
+        "conflict2": 255,
+        "conflict8": 256,
+        "conflict3": 256,
+        "conflict4": 256,
+        "conflict5": 256,
+        "conflict6": 256,
+        "conflict7": 256
+      },
+      "roi_capacity_distinct_64B_lines": 0,
+      "roi_conflict_set0_valid_evictions": 1024,
+      "roi_max_unresolved_at_kernel_prediction": 5,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 2,
+      "roi_kernel_recoveries": 899,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    },
+    "F": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 3,
+        "spill0": 4756,
+        "spill1": 3664
+      },
+      "roi_capacity_distinct_64B_lines": 0,
+      "roi_conflict_set0_valid_evictions": 0,
+      "roi_max_unresolved_at_kernel_prediction": 1,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 1,
+      "roi_kernel_recoveries": 0,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    },
+    "G": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 8,
+        "path3": 55,
+        "spill0": 2683,
+        "spill1": 1532,
+        "path11": 58
+      },
+      "roi_capacity_distinct_64B_lines": 0,
+      "roi_conflict_set0_valid_evictions": 0,
+      "roi_max_unresolved_at_kernel_prediction": 3,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 1,
+      "roi_kernel_recoveries": 2,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    },
+    "H": {
+      "roi_fetches_by_placed_function": {
+        "kernel": 5,
+        "spill0": 4756,
+        "path0": 128,
+        "path8": 128,
+        "spill1": 3660
+      },
+      "roi_capacity_distinct_64B_lines": 0,
+      "roi_conflict_set0_valid_evictions": 0,
+      "roi_max_unresolved_at_kernel_prediction": 1,
+      "roi_max_distinct_kernel_conditional_ancestors_per_fetch": 1,
+      "roi_kernel_recoveries": 0,
+      "roi_retired_path_reuses_after_kernel_recovery": 0,
+      "observed_context_ids": [
+        0
+      ],
+      "native_output_equal": true
+    }
+  },
+  "negative_findings": {
+    "F": {
+      "roi_l1i_misses": 0,
+      "interpretation": "No new ROI L1I misses; warmed code can still incur speculative metadata activity and crossing-boundary fills"
+    },
+    "G": {
+      "roi_l1i_misses": 0,
+      "interpretation": "No new ROI L1I misses; warmed code can still incur speculative metadata activity and crossing-boundary fills"
+    },
+    "H": {
+      "roi_l1i_misses": 0,
+      "interpretation": "No new ROI L1I misses; warmed code can still incur speculative metadata activity and crossing-boundary fills"
+    }
+  }
+}

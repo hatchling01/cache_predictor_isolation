@@ -1,0 +1,25 @@
+{
+  "start_tick": 2867195463138,
+  "end_tick": 2867377019067,
+  "host_trace_interval_seconds": 153.0496793279999,
+  "cr3_writes": [
+    {
+      "tick": 2867253202674,
+      "value": "0x0000000019f44000",
+      "commit_sequence": 3287358,
+      "record": "2867253202674: board.processor.switch.core: A0 T0 : 0xffffffff8104253c. 0 :   MOV_C_R : wrcr   cr3, rax :  D=0x0000000019f44000  CPSeq=3287358"
+    }
+  ],
+  "asid_values": [
+    0
+  ],
+  "kernel_macro_records": 134832,
+  "user_macro_records": 5125,
+  "micro_records": 280630,
+  "scope": "First domain-A workend to first domain-B workbegin; execution trace is not a fetch-time owner tag.",
+  "uncompressed_bytes": 94243574,
+  "uncompressed_sha256": "84c415b3e01eda908519957c0f122217258e1fbb3a5584c303f9b2a4753d21c8",
+  "gzip_bytes": 11906643,
+  "gzip_sha256": "c76ec9289bd6a95794bedd36ba1cf438f8ce51b6c105c3d13d0c33dfc4309904",
+  "archive": "results/raw/stage2a/restore_targeted/exec.trace.gz"
+}

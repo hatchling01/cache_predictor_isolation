@@ -1,0 +1,103 @@
+{
+  "full_bank": {
+    "entries": {
+      "local": 2048,
+      "history": 2048,
+      "global_": 8192,
+      "choice": 8192
+    },
+    "local_history_width": 11,
+    "global_history_width": 13,
+    "bits": {
+      "local_counters": 4096,
+      "local_histories": 22528,
+      "global_counters": 16384,
+      "global_history": 13,
+      "choice_counters": 16384
+    },
+    "total_bits": 59405
+  },
+  "half_bank": {
+    "entries": {
+      "local": 1024,
+      "history": 1024,
+      "global_": 4096,
+      "choice": 4096
+    },
+    "local_history_width": 10,
+    "global_history_width": 12,
+    "bits": {
+      "local_counters": 2048,
+      "local_histories": 10240,
+      "global_counters": 8192,
+      "global_history": 12,
+      "choice_counters": 8192
+    },
+    "total_bits": 28684
+  },
+  "configurations": [
+    {
+      "mode": "P0",
+      "user_bits": 59405,
+      "kernel_bits": 0,
+      "unknown_bits": 0,
+      "bank_control_bits": 0,
+      "ownership_registry_bits": 0,
+      "persistent_control_bits": 0,
+      "persistent_total_bits": 59405,
+      "additional_routing_tag_bits_per_live_history": 0
+    },
+    {
+      "mode": "P0M",
+      "user_bits": 59405,
+      "kernel_bits": 59405,
+      "unknown_bits": 59405,
+      "bank_control_bits": 0,
+      "ownership_registry_bits": 130,
+      "persistent_control_bits": 130,
+      "persistent_total_bits": 178345,
+      "additional_routing_tag_bits_per_live_history": 4
+    },
+    {
+      "mode": "P1",
+      "user_bits": 59405,
+      "kernel_bits": 59405,
+      "unknown_bits": 59405,
+      "bank_control_bits": 66,
+      "ownership_registry_bits": 130,
+      "persistent_control_bits": 196,
+      "persistent_total_bits": 178411,
+      "additional_routing_tag_bits_per_live_history": 68
+    },
+    {
+      "mode": "P2",
+      "user_bits": 57368,
+      "kernel_bits": 59405,
+      "unknown_bits": 59405,
+      "bank_control_bits": 0,
+      "ownership_registry_bits": 130,
+      "persistent_control_bits": 130,
+      "persistent_total_bits": 176308,
+      "additional_routing_tag_bits_per_live_history": 4
+    },
+    {
+      "mode": "P3",
+      "user_bits": 118810,
+      "kernel_bits": 59405,
+      "unknown_bits": 59405,
+      "bank_control_bits": 0,
+      "ownership_registry_bits": 130,
+      "persistent_control_bits": 130,
+      "persistent_total_bits": 237750,
+      "additional_routing_tag_bits_per_live_history": 4
+    }
+  ],
+  "control_definition": "Functional routing in non-P0 modes: two fixed A/B registry slots, each 64-bit raw CR3 plus valid bit = 130 bits; labels implicit in slot. P1 additionally uses 2-bit last protected identity (none/A/B) and 64-bit user-bank generation. P0 ownership tracking is audit-only. Initial activation is not a reset. Generation exhaustion is rejected.",
+  "dynamic_tag_definition": "Non-P0: 2-bit original owner plus 2-bit bank identity; P1 also 64-bit saved generation. Add tag_bits*N_live separately; do not include them in table entry budget.",
+  "exclusions": "Existing recovery snapshots, transient C++ maps/objects, diagnostic counters/hashes/write versions, dormant legacy vectors in banked modes and unused audit bank in legacy P0 are simulator bookkeeping, not additional active modeled tables. No physical hardware packing/latency or area model is claimed.",
+  "p2_user_entry_budget_matches_p0m": true,
+  "p2_user_bit_budget_matches_p0m": false,
+  "p2_user_bit_difference": -2037,
+  "reset_bits_per_event": 59405,
+  "logical_reset_latency_cycles": 0
+}

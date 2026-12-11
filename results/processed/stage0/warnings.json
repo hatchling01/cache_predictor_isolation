@@ -1,0 +1,126 @@
+{
+  "A_hello": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "B_hello_o3": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "C_branch": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "D_cache_128KiB": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "D_cache_2MiB": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "D_cache_8KiB": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "E_branch_1": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "E_branch_2": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  },
+  "E_branch_3": {
+    "warnings": [
+      "src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections",
+      "src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.",
+      "src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall rseq(...)",
+      "src/sim/syscall_emul.cc:86: warn: ignoring syscall set_robust_list(...)",
+      "src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.",
+      "warn: No dot file generated. Please install pydot to generate the dot file and pdf."
+    ],
+    "fatal_errors": []
+  }
+}

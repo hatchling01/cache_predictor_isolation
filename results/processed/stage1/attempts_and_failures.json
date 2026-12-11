@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "results/raw/stage1/probe_hello/enabled",
+    "kind": "simulator_attempt",
+    "exit": 1
+  }
+]

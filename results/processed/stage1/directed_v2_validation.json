@@ -1,0 +1,57 @@
+{
+  "original_negative_checks_preserved": {
+    "A_predictable_less_branch_mpki_than_B": true,
+    "B_conditional_branches_present": true,
+    "C_distinct_paths_fetched_in_roi": true,
+    "D_exceeds_l1i_instruction_capacity": true,
+    "E_same_set_conflict_evictions_observed": true,
+    "F_wrong_associated_roi_activity": true,
+    "G_multiple_distinct_unresolved_branch_ancestors": false,
+    "H_useful_path_reuse_after_speculative_recovery": false
+  },
+  "checks": {
+    "A_predictable_less_branch_mpki_than_B": true,
+    "B_conditional_branches_present": true,
+    "C_distinct_paths_fetched_in_roi": true,
+    "D_exceeds_l1i_instruction_capacity": true,
+    "E_same_set_conflict_evictions_observed": true,
+    "F_wrong_associated_roi_activity": true,
+    "G_v2_multiple_distinct_conditional_ancestors": true,
+    "H_v2_useful_reuse_after_recovery": true
+  },
+  "all_required_behaviors_observed": true,
+  "v2_cases": {
+    "G": {
+      "max_distinct_conditional_ancestor_pcs": 4,
+      "max_unresolved_at_controlled_prediction": 12,
+      "max_distinct_assembly_conditional_ancestors": 2,
+      "controlled_roi_recoveries": 510,
+      "useful_reuse_requests_after_recovery": 0
+    },
+    "H": {
+      "max_distinct_conditional_ancestor_pcs": 3,
+      "max_unresolved_at_controlled_prediction": 6,
+      "max_distinct_assembly_conditional_ancestors": 2,
+      "controlled_roi_recoveries": 505,
+      "useful_reuse_requests_after_recovery": 768
+    }
+  },
+  "symbols": {
+    "kernel_v2": {
+      "address": 4200704,
+      "bytes": 235
+    },
+    "nested_v2": {
+      "address": 4200960,
+      "bytes": 678
+    },
+    "reuse_v2_0": {
+      "address": 4201664,
+      "bytes": 52
+    },
+    "reuse_v2_1": {
+      "address": 4201728,
+      "bytes": 52
+    }
+  }
+}

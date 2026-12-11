@@ -1,0 +1,8 @@
+{
+  "new_run_manifest_outputs_checked": 13,
+  "mismatches": [],
+  "observer_header_matches_component_test": true,
+  "source_patch_matches_committed_source": true,
+  "scripts_parse": true,
+  "json_parse": true
+}

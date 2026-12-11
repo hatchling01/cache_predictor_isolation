@@ -1,0 +1,8 @@
+{
+  "source_commit": "c910cba1621f405473e23e426f9eee606ee28068",
+  "base_commit": "6beab15986c8198fadbc4c7fb0eb1d6ba6b72242",
+  "source_directory": "/home/USER/cache_predictor_isolation/simulator/gem5-stage2b",
+  "executable": "/home/USER/cache_predictor_isolation/simulator/gem5-stage2b/build/X86/gem5.opt",
+  "executable_sha256": "344507cfe3041476fa4de8fe7664766726d8ce4c781dc7b2c5c3c2a13aa4fedb",
+  "patch_sha256": "192ebf707ae458e70546dccd2a69211597c76ad7826baa36d7314ab8d7cb43f1"
+}

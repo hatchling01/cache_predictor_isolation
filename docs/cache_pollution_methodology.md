@@ -1,0 +1,13 @@
+# Cache effects and causal limits
+
+Measured quantities are wrong-associated fills, valid-victim evictions, metadata touches/resets, later useful hits to previously filled lines and later misses to previously evicted lines. Separate events count invalid-way allocation, invalidation and lower accepted transactions. Mixed and unknown effects are never silently assigned to the wrong-associated population.
+
+A later useful hit can show that a line fetched under a bad-path association had subsequent value. A later miss to an earlier victim establishes temporal reuse of that physical address. Neither observation alone proves that a miss was avoidable or quantifies execution-cycle harm. Capacity, conflict, timing, competing fills, MSHR merging and changed control flow can all matter.
+
+Useful reuse is counted only while the actual wrong-associated allocation remains resident: invalidation, eviction or a replacement allocation closes that line's origin lifetime. Unique reused line addresses and hit-event counts are separate. A victim-remiss observation consumes the pending victim record on its first later miss; repeated merged misses are not counted as repeated evidence for the same eviction. Neither metric assumes an avoidable miss. For metadata, before/after timestamp comparisons separate writes that change the value from idempotent same-tick writes; neither is silently equated with an eviction.
+
+The independent Python `ShadowLRU` consumes the **unfiltered** recorded stream. It maintains set/way residents and timestamps, checks invalid-way preference, timestamp-LRU victim choice and deterministic equal-tick ties, and reconciles metadata before/after snapshots. It does not overwrite observed values to make checks pass. Mismatches fail validation and are retained for diagnosis.
+
+This is a shadow model of recorded replacement state, not an independently timing-simulated counterfactual CPU. A future filtered model must first reproduce unfiltered allocations, hit/miss observations, merges, fills and victim choices for its supported command population. Dropping selected fills while retaining the original physical way numbers or original hit/miss stream is not a valid counterfactual.
+
+Replay cannot capture all feedback: removing a fetch miss can change branch-resolution overlap, CPU scheduling, memory ordering and later request order. Even a validated filtered replay would provide a model-dependent cache-state estimate, not measured cycle savings. Stage 1 does not implement speculative bypassing, mitigation or a new replacement policy. No causal performance improvement is claimed from correlations or raw wrong-associated counts.

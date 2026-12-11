@@ -1,0 +1,586 @@
+diff --git a/src/base/stage1_trace.hh b/src/base/stage1_trace.hh
+new file mode 100644
+index 0000000..28baa85
+--- /dev/null
++++ b/src/base/stage1_trace.hh
+@@ -0,0 +1,209 @@
++// Stage 1 observational instrumentation. No simulated events are scheduled.
++#ifndef GEM5_STAGE1_TRACE_HH
++#define GEM5_STAGE1_TRACE_HH
++#include <cstdlib>
++#include <fstream>
++#include <map>
++#include <memory>
++#include <set>
++#include <stdexcept>
++#include <string>
++#include <utility>
++#include <vector>
++#include "mem/request.hh"
++#include "sim/cur_tick.hh"
++
++namespace gem5 { namespace stage1 {
++using Fields = std::initializer_list<std::pair<const char*, uint64_t>>;
++struct RequestState {
++    uint64_t id=0, parent=0;
++};
++struct Extension : public gem5::Extension<Request, Extension> {
++    RequestState state;
++    std::unique_ptr<ExtensionBase> clone() const override;
++};
++struct Branch { bool resolved=false; bool bad=false; };
++struct Fetch {
++    uint64_t fetched=0, retired=0, discarded=0, ambiguous=0;
++};
++class Recorder {
++  public:
++    bool enabled=false, detailed=false;
++    uint64_t serial=0, nextRequest=0;
++    std::string prefix;
++    std::ofstream trace;
++    std::map<std::string,uint64_t> counts, tracking;
++    std::map<std::pair<uint64_t,uint64_t>,Branch> active;
++    std::map<uint64_t,Fetch> fetches;
++    std::map<uint64_t,uint64_t> current;
++    std::map<uint64_t,std::map<uint64_t,uint64_t>> buffers;
++    std::map<std::pair<uint64_t,uint64_t>,std::vector<uint64_t>> instructions;
++    Recorder() {
++        const char* mode=std::getenv("STAGE1_MODE");
++        enabled=mode && std::string(mode)!="off";
++        detailed=enabled && std::string(mode)=="trace";
++        if (!enabled) return;
++        const char* path=std::getenv("STAGE1_PREFIX");
++        if (!path) throw std::runtime_error("STAGE1_PREFIX required");
++        prefix=path;
++        if (detailed) {
++            trace.open(prefix+".jsonl",std::ios::out|std::ios::trunc);
++            if (!trace) throw std::runtime_error("Cannot open Stage 1 trace");
++        }
++    }
++    void event(const char* kind,const std::string& actor,Fields fields={}) {
++        if (!enabled) return;
++        ++counts[actor+"/"+kind];
++        ++serial;
++        if (!detailed) return;
++        trace << "{\"event\":\"" << kind << "\",\"actor\":\"" << actor
++              << "\",\"event_id\":" << serial << ",\"tick\":" << curTick();
++        for (const auto& f:fields) trace << ",\"" << f.first << "\":" << f.second;
++        trace << "}\n";
++    }
++    uint64_t id(const RequestPtr& req) {
++        if (!enabled || !detailed) return 0;
++        auto ext=req->getExtension<Extension>();
++        if (!ext) {
++            ext=std::make_shared<Extension>();
++            ext->state.id=++nextRequest;
++            req->setExtension(ext);
++            event("request_create","request",{{"rid",ext->state.id}});
++        }
++        return ext->state.id;
++    }
++    void predict(uint64_t sn,uint64_t tid,uint64_t pc,bool taken,
++                 uint64_t target,bool conditional,bool direction,bool btb) {
++        if (!enabled) return;
++        if (!detailed) { event("branch_predict","cpu"); return; }
++        active[{tid,sn}]={false,false};
++        uint64_t unresolved=0;
++        for (auto& b:active) if (b.first.first==tid && !b.second.resolved) ++unresolved;
++        event("branch_predict","cpu",{{"seq",sn},{"tid",tid},{"pc",pc},
++              {"taken",taken},{"target",target},{"conditional",conditional},
++              {"direction",direction},{"btb_hit",btb},{"unresolved",unresolved}});
++    }
++    void resolve(uint64_t sn,uint64_t tid,uint64_t pc,bool taken,
++                 uint64_t target,bool bad,uint64_t context) {
++        if (!enabled) return;
++        event("branch_resolve","cpu",{{"seq",sn},{"tid",tid},{"context",context},
++              {"pc",pc},{"taken",taken},{"target",target},{"bad",bad}});
++        if (!detailed) return;
++        auto it=active.find({tid,sn});
++        if (it!=active.end()) {
++            it->second={true,bad};
++            if (!bad) active.erase(it);
++        }
++    }
++    void close(uint64_t sn,uint64_t tid,const char* kind,Fields extra={}) {
++        if (!enabled) return;
++        event(kind,"cpu",{{"seq",sn},{"tid",tid}});
++        active.erase({tid,sn});
++    }
++    void issue(const RequestPtr& req,uint64_t tid,uint64_t pc) {
++        if (!enabled) return;
++        auto rid=id(req);
++        event("fetch_issue","cpu",{{"rid",rid},{"tid",tid},{"context",uint64_t(req->contextId())},
++              {"vaddr",req->getVaddr()},{"pc",pc},{"bytes",req->getSize()}});
++        if (!detailed) return;
++        fetches[rid];
++        for (const auto& b:active) if (b.first.first==tid)
++            event("fetch_ancestor","cpu",{{"rid",rid},{"tid",tid},{"seq",b.first.second},
++                  {"already_resolved",b.second.resolved},{"already_bad",b.second.bad}});
++    }
++    void response(const RequestPtr& req,uint64_t tid,bool accepted) {
++        if (!enabled) return;
++        auto rid=id(req);
++        event("fetch_complete","cpu",{{"rid",rid},{"tid",tid},{"accepted",accepted}});
++        if (!detailed) return;
++        if (accepted) {
++            current[tid]=rid;
++            buffers[tid][req->getVaddr() & ~uint64_t(63)]=rid;
++        }
++    }
++    void instruction(uint64_t sn,uint64_t tid,uint64_t pc,uint64_t bytes) {
++        if (!enabled || !detailed) return;
++        auto first=pc & ~uint64_t(63);
++        auto last=(pc+(bytes ? bytes-1 : 0)) & ~uint64_t(63);
++        std::set<uint64_t> origins;
++        bool incomplete=(bytes==0);
++        for (auto line : {first,last}) {
++            auto it=buffers[tid].find(line);
++            if (it==buffers[tid].end() || !fetches.count(it->second)) incomplete=true;
++            else origins.insert(it->second);
++        }
++        for (auto rid:origins) {
++            instructions[{tid,sn}].push_back(rid);
++            ++fetches[rid].fetched;
++            fetches[rid].ambiguous+=incomplete;
++            ++tracking["mapped_fetched_associations"];
++        }
++        if (incomplete) ++tracking["incompletely_mapped_fetched_uops"];
++    }
++    void retire(uint64_t sn,uint64_t tid,uint64_t pc,bool macro) {
++        if (!enabled) return;
++        auto it=instructions.find({tid,sn});
++        if (it!=instructions.end()) {
++            for (auto rid:it->second) {
++                ++fetches[rid].retired;
++                ++tracking["mapped_retired_associations"];
++            }
++            instructions.erase(it);
++        } else ++tracking["unmapped_retired_uops"];
++        // Record architectural committed instruction footprint once per line.
++        if (macro && committedLines.insert(pc & ~uint64_t(63)).second)
++            event("committed_code_line","cpu",{{"vaddr",pc & ~uint64_t(63)}});
++    }
++    std::set<uint64_t> committedLines;
++    void squash(uint64_t sn,uint64_t tid,uint64_t source) {
++        if (!enabled) return;
++        event("fetch_squash","cpu",{{"seq",sn},{"tid",tid},{"source",source}});
++        if (!detailed) return;
++        current[tid]=0;
++        auto it=instructions.upper_bound({tid,sn});
++        while (it!=instructions.end() && it->first.first==tid) {
++            for (auto rid:it->second) {
++                ++fetches[rid].discarded;
++                ++tracking["mapped_discarded_associations"];
++            }
++            it=instructions.erase(it);
++        }
++    }
++    ~Recorder() {
++        if (!enabled) return;
++        for (const auto& item:fetches) {
++            const auto& f=item.second;
++            event("fetch_final","cpu",{{"rid",item.first},{"fetched",f.fetched},
++                  {"retired",f.retired},{"discarded",f.discarded},
++                  {"pending",f.fetched-f.retired-f.discarded},{"ambiguous",f.ambiguous}});
++        }
++        std::ofstream file(prefix+".counts.json");
++        file << "{\"events\":" << serial << ",\"detailed\":" << detailed << ",\"counts\":{";
++        bool first=true;
++        for (const auto& c:counts) { if (!first) file << ','; first=false;
++            file << '\"' << c.first << "\":" << c.second; }
++        file << "},\"tracking\":{"; first=true;
++        for (const auto& c:tracking) { if (!first) file << ','; first=false;
++            file << '\"' << c.first << "\":" << c.second; }
++        file << "}}\n";
++    }
++};
++inline Recorder& recorder() { static Recorder instance; return instance; }
++inline bool on() { return recorder().enabled; }
++inline std::unique_ptr<ExtensionBase> Extension::clone() const {
++    auto ext=std::make_unique<Extension>();
++    ext->state.id=++recorder().nextRequest;
++    ext->state.parent=state.id;
++    recorder().event("request_clone","request",{{"rid",ext->state.id},{"parent",state.id}});
++    return ext;
++}
++inline void cache(const char* kind,const std::string& actor,const RequestPtr& req,
++                  uint64_t line,Fields extra={}) {
++    if (!on()) return;
++    auto& r=recorder();
++    auto rid=r.id(req);
++    // Extra operation fields are separate ordered records to keep the schema fixed.
++    r.event(kind,actor,{{"rid",rid},{"line",line},{"instruction",req->isInstFetch()}});
++}
++}} // namespace gem5::stage1
++#endif
+diff --git a/src/cpu/o3/commit.cc b/src/cpu/o3/commit.cc
+index 99aef6e..3b6b7f0 100644
+--- a/src/cpu/o3/commit.cc
++++ b/src/cpu/o3/commit.cc
+@@ -66,6 +66,8 @@
+ #include "sim/faults.hh"
+ #include "sim/full_system.hh"
+ 
++#include "base/stage1_trace.hh"
++
+ namespace gem5
+ {
+ 
+@@ -1274,6 +1276,9 @@ Commit::commitHead(const DynInstPtr &head_inst, unsigned inst_num)
+         iewStage->setLastRetiredHtmUid(tid, head_inst->getHtmTransactionUid());
+ 
+     // Finally clear the head ROB entry.
++    if (stage1::on()) stage1::recorder().retire(head_inst->seqNum, tid,
++        head_inst->pcState().instAddr(),
++        !head_inst->isMicroop() || head_inst->isLastMicroop());
+     rob->retireHead(tid);
+ 
+     head_inst->commitTick = curTick() - head_inst->fetchTick;
+diff --git a/src/cpu/o3/fetch.cc b/src/cpu/o3/fetch.cc
+index 943fd6d..1ac51b7 100644
+--- a/src/cpu/o3/fetch.cc
++++ b/src/cpu/o3/fetch.cc
+@@ -68,6 +68,9 @@
+ #include "sim/full_system.hh"
+ #include "sim/system.hh"
+ 
++#include "base/stage1_trace.hh"
++#include "arch/x86/pcstate.hh"
++
+ namespace gem5
+ {
+ 
+@@ -364,11 +367,13 @@ Fetch::processCacheCompletion(PacketPtr pkt)
+     // to return.
+     if (fetchStatus[tid] != IcacheWaitResponse ||
+         pkt->req != memReq[tid]) {
++        if (stage1::on()) stage1::recorder().response(pkt->req, tid, false);
+         ++fetchStats.icacheSquashes;
+         delete pkt;
+         return;
+     }
+ 
++    if (stage1::on()) stage1::recorder().response(pkt->req, tid, true);
+     memcpy(fetchBuffer[tid], pkt->getConstPtr<uint8_t>(), fetchBufferSize);
+     fetchBufferValid[tid] = true;
+ 
+@@ -563,6 +568,7 @@ Fetch::fetchCacheLine(Addr vaddr, ThreadID tid, Addr pc)
+         cpu->thread[tid]->contextId());
+ 
+     mem_req->taskId(cpu->taskId());
++    if (stage1::on()) stage1::recorder().issue(mem_req, tid, pc);
+ 
+     memReq[tid] = mem_req;
+ 
+@@ -687,6 +693,7 @@ Fetch::squashFromDecode(const PCStateBase &new_pc, const DynInstPtr squashInst,
+ {
+     DPRINTF(Fetch, "[tid:%i] Squashing from decode.\n", tid);
+ 
++    if (stage1::on()) stage1::recorder().squash(seq_num, tid, 0);
+     doSquash(new_pc, squashInst, tid);
+ 
+     // Tell the CPU to remove any instructions that are in flight between
+@@ -700,6 +707,7 @@ Fetch::squashFromCommit(const PCStateBase &new_pc, const InstSeqNum seq_num,
+ {
+     DPRINTF(Fetch, "[tid:%i] Squash from commit.\n", tid);
+ 
++    if (stage1::on()) stage1::recorder().squash(seq_num, tid, 1);
+     doSquash(new_pc, squashInst, tid);
+ 
+     // Tell the CPU to remove any instructions that are not in the ROB.
+@@ -1008,6 +1016,8 @@ Fetch::buildInst(ThreadID tid, StaticInstPtr staticInst,
+ {
+     // Get a sequence number.
+     InstSeqNum seq = cpu->getAndIncrementInstSeq();
++    if (stage1::on()) stage1::recorder().instruction(seq, tid, this_pc.instAddr(),
++        this_pc.as<X86ISA::PCState>().size());
+ 
+     DynInst::Arrays arrays;
+     arrays.numSrcs = staticInst->numSrcRegs();
+diff --git a/src/cpu/o3/iew.cc b/src/cpu/o3/iew.cc
+index b64ad54..0b2233d 100644
+--- a/src/cpu/o3/iew.cc
++++ b/src/cpu/o3/iew.cc
+@@ -72,6 +72,8 @@
+ #include "sim/cur_tick.hh"
+ #include "sim/probe/probe.hh"
+ 
++#include "base/stage1_trace.hh"
++
+ namespace gem5
+ {
+ 
+@@ -1321,6 +1323,16 @@ IEW::executeInsts()
+             instToCommit(inst);
+         }
+ 
++        if (stage1::on() && inst->isControl() && inst->isExecuted() &&
++            inst->getFault() == NoFault) {
++            auto actual = inst->pcState().clone();
++            inst->staticInst->advancePC(*actual);
++            stage1::recorder().resolve(inst->seqNum, inst->threadNumber,
++                inst->pcState().instAddr(), inst->pcState().branching(),
++                actual->instAddr(), inst->mispredicted(),
++                cpu->tcBase(inst->threadNumber)->contextId());
++            delete actual;
++        }
+         updateExeInstStats(inst);
+ 
+         // Check if branch prediction was correct, if not then we need
+diff --git a/src/cpu/pred/bpred_unit.cc b/src/cpu/pred/bpred_unit.cc
+index 80b8685..2d24d04 100644
+--- a/src/cpu/pred/bpred_unit.cc
++++ b/src/cpu/pred/bpred_unit.cc
+@@ -49,6 +49,8 @@
+ #include "base/trace.hh"
+ #include "debug/Branch.hh"
+ 
++#include "base/stage1_trace.hh"
++
+ namespace gem5
+ {
+ 
+@@ -364,6 +366,9 @@ BPredUnit::predict(const StaticInstPtr &inst, const InstSeqNum &seqNum,
+                       *hist->target, brType, hist->indirectHistory);
+     }
+ 
++    if (stage1::on()) stage1::recorder().predict(seqNum, tid, hist->pc,
++        hist->predTaken, hist->target->instAddr(), hist->inst->isCondCtrl(),
++        hist->condPred, hist->btbHit);
+     return Prediction{
+         .taken = hist->predTaken,
+         .latency = totalLatency,
+@@ -395,6 +400,7 @@ void
+ BPredUnit::commitBranch(ThreadID tid, PredictorHistory* &hist)
+ {
+ 
++    if (stage1::on()) stage1::recorder().close(hist->seqNum, tid, "branch_commit");
+     stats.committed[tid][hist->type]++;
+     if (hist->mispredict) {
+         stats.mispredicted[tid][hist->type]++;
+@@ -481,6 +487,7 @@ void
+ BPredUnit::squashHistory(ThreadID tid, PredictorHistory* &history)
+ {
+ 
++    if (stage1::on()) stage1::recorder().close(history->seqNum, tid, "branch_discard");
+     stats.squashes[tid][history->type]++;
+     DPRINTF(Branch, "[tid:%i] [squash sn:%llu] Incorrect: %s\n",
+                 tid, history->seqNum,
+@@ -522,6 +529,12 @@ BPredUnit::squash(const InstSeqNum &squashed_sn,
+                   const PCStateBase &corr_target,
+                   bool actually_taken, ThreadID tid, bool from_commit)
+ {
++    if (stage1::on()) {
++        stage1::recorder().event("branch_recovery", "cpu", {
++            {"seq",squashed_sn},{"tid",tid},{"taken",actually_taken},
++            {"target",corr_target.instAddr()},{"from_commit_feedback",from_commit}});
++        stage1::recorder().active.erase({tid,squashed_sn});
++    }
+     // Now that we know that a branch was mispredicted, we need to undo
+     // all the branches that have been seen up until this branch and
+     // fix up everything.
+diff --git a/src/mem/cache/base.cc b/src/mem/cache/base.cc
+index f6563e1..56c1a24 100644
+--- a/src/mem/cache/base.cc
++++ b/src/mem/cache/base.cc
+@@ -65,6 +65,8 @@
+ #include "params/WriteAllocator.hh"
+ #include "sim/cur_tick.hh"
+ 
++#include "base/stage1_trace.hh"
++
+ namespace gem5
+ {
+ 
+@@ -397,6 +399,10 @@ BaseCache::handleTimingReqMiss(PacketPtr pkt, MSHR *mshr, CacheBlk *blk,
+                 // buffer and to schedule an event to the queued
+                 // port and also takes into account the additional
+                 // delay of the xbar.
++                if (stage1::on()) stage1::recorder().event("mshr_merge",name(),{
++                    {"rid",stage1::recorder().id(pkt->req)},
++                    {"leader",stage1::recorder().id(mshr->getTarget()->pkt->req)},
++                    {"line",pkt->getBlockAddr(blkSize)}});
+                 mshr->allocateTarget(pkt, forward_time, order++,
+                                      allocOnFill(pkt->cmd));
+                 if (mshr->getNumTargets() >= numTarget) {
+@@ -445,6 +451,7 @@ BaseCache::handleTimingReqMiss(PacketPtr pkt, MSHR *mshr, CacheBlk *blk,
+             // Here we are using forward_time, modelling the latency of
+             // a miss (outbound) just as forwardLatency, neglecting the
+             // lookupLatency component.
++            if (stage1::on()) stage1::cache("mshr_allocate",name(),pkt->req,pkt->getBlockAddr(blkSize));
+             allocateMissBuffer(pkt, forward_time);
+         }
+     }
+@@ -538,6 +545,7 @@ BaseCache::handleUncacheableWriteResp(PacketPtr pkt)
+ void
+ BaseCache::recvTimingResp(PacketPtr pkt)
+ {
++    if (stage1::on()) stage1::cache("cache_response",name(),pkt->req,pkt->getBlockAddr(blkSize));
+     assert(pkt->isResponse());
+ 
+     // all header delay should be paid for by the crossbar, unless
+@@ -1577,6 +1585,9 @@ BaseCache::handleFill(PacketPtr pkt, CacheBlk *blk, PacketList &writebacks,
+     const bool has_old_data = blk && blk->isValid();
+     const std::string old_state = (debug::Cache && blk) ? blk->print() : "";
+ 
++    if (stage1::on()) stage1::recorder().event("fill",name(),{
++        {"rid",stage1::recorder().id(pkt->req)},{"line",pkt->getBlockAddr(blkSize)},
++        {"existing",has_old_data},{"allocate",allocate}});
+     // When handling a fill, we should have no writes to this line.
+     assert(addr == pkt->getBlockAddr(blkSize));
+     assert(!writeBuffer.findMatch(addr, is_secure));
+@@ -1705,6 +1716,12 @@ BaseCache::allocateBlock(const PacketPtr pkt, PacketList &writebacks)
+     // Print victim block's information
+     DPRINTF(CacheRepl, "Replacement victim: %s\n", victim->print());
+ 
++    const bool stage1_valid = stage1::on() && victim->isValid();
++    const Addr stage1_victim = stage1_valid ? regenerateBlkAddr(victim) : 0;
++    if (stage1::on()) stage1::recorder().event("victim_candidate",name(),{
++        {"rid",stage1::recorder().id(pkt->req)},{"line",pkt->getBlockAddr(blkSize)},
++        {"victim",stage1_victim},{"valid",stage1_valid},
++        {"set",victim->getSet()},{"way",victim->getWay()}});
+     // Try to evict blocks; if it fails, give up on allocation
+     if (!handleEvictions(evict_blks, writebacks)) {
+         return nullptr;
+@@ -1712,6 +1729,9 @@ BaseCache::allocateBlock(const PacketPtr pkt, PacketList &writebacks)
+ 
+     // Insert new block at victimized entry
+     tags->insertBlock(pkt, victim);
++    if (stage1::on()) stage1::recorder().event(stage1_valid ? "valid_eviction" : "invalid_allocation",name(),{
++        {"rid",stage1::recorder().id(pkt->req)},{"line",pkt->getBlockAddr(blkSize)},
++        {"victim",stage1_victim},{"set",victim->getSet()},{"way",victim->getWay()}});
+ 
+     // If using a compressor, set compression data. This must be done after
+     // insertion, as the compression bit may be set.
+@@ -1726,6 +1746,8 @@ BaseCache::allocateBlock(const PacketPtr pkt, PacketList &writebacks)
+ void
+ BaseCache::invalidateBlock(CacheBlk *blk)
+ {
++    if (stage1::on()) stage1::recorder().event("invalidate",name(),{
++        {"line",blk->isValid() ? regenerateBlkAddr(blk) : 0},{"valid",blk->isValid()}});
+     // If block is still marked as prefetched, then it hasn't been used
+     if (blk->wasPrefetched()) {
+         prefetcher->prefetchUnused();
+@@ -2000,6 +2022,7 @@ BaseCache::sendMSHRQueuePacket(MSHR* mshr)
+         // it gets retried
+         return true;
+     } else {
++        if (stage1::on()) stage1::cache("lower_transaction",name(),tgt_pkt->req,tgt_pkt->getBlockAddr(blkSize));
+         // As part of the call to sendTimingReq the packet is
+         // forwarded to all neighbouring caches (and any caches
+         // above them) as a snoop. Thus at this point we know if
+diff --git a/src/mem/cache/base.hh b/src/mem/cache/base.hh
+index 06a23ee..66ea08d 100644
+--- a/src/mem/cache/base.hh
++++ b/src/mem/cache/base.hh
+@@ -75,6 +75,8 @@
+ #include "sim/sim_exit.hh"
+ #include "sim/system.hh"
+ 
++#include "base/stage1_trace.hh"
++
+ namespace gem5
+ {
+ 
+@@ -1271,6 +1273,7 @@ class BaseCache : public ClockedObject
+     void incMissCount(PacketPtr pkt)
+     {
+         assert(pkt->req->requestorId() < system->maxRequestors());
++        if (stage1::on()) stage1::cache("cache_miss",name(),pkt->req,pkt->getBlockAddr(blkSize));
+         stats.cmdStats(pkt).misses[pkt->req->requestorId()]++;
+         pkt->req->incAccessDepth();
+         if (missCount) {
+@@ -1283,6 +1286,7 @@ class BaseCache : public ClockedObject
+     void incHitCount(PacketPtr pkt)
+     {
+         assert(pkt->req->requestorId() < system->maxRequestors());
++        if (stage1::on()) stage1::cache("cache_hit",name(),pkt->req,pkt->getBlockAddr(blkSize));
+         stats.cmdStats(pkt).hits[pkt->req->requestorId()]++;
+     }
+ 
+diff --git a/src/mem/cache/replacement_policies/lru_rp.hh b/src/mem/cache/replacement_policies/lru_rp.hh
+index 6feaa4f..614327e 100644
+--- a/src/mem/cache/replacement_policies/lru_rp.hh
++++ b/src/mem/cache/replacement_policies/lru_rp.hh
+@@ -61,6 +61,9 @@ class LRU : public Base
+     };
+ 
+   public:
++    static uint64_t stage1Stamp(const std::shared_ptr<ReplacementData>& data) {
++        return std::static_pointer_cast<LRUReplData>(data)->lastTouchTick;
++    }
+     typedef LRURPParams Params;
+     LRU(const Params &p);
+     ~LRU() = default;
+diff --git a/src/mem/cache/tags/base_set_assoc.hh b/src/mem/cache/tags/base_set_assoc.hh
+index 8a394d6..e2b4d98 100644
+--- a/src/mem/cache/tags/base_set_assoc.hh
++++ b/src/mem/cache/tags/base_set_assoc.hh
+@@ -52,6 +52,7 @@
+ #include <vector>
+ 
+ #include "base/logging.hh"
++#include "mem/cache/replacement_policies/lru_rp.hh"
+ #include "base/types.hh"
+ #include "mem/cache/cache_blk.hh"
+ #include "mem/cache/replacement_policies/base.hh"
+@@ -62,6 +63,8 @@
+ #include "mem/packet.hh"
+ #include "params/BaseSetAssoc.hh"
+ 
++#include "base/stage1_trace.hh"
++
+ namespace gem5
+ {
+ 
+@@ -146,7 +149,13 @@ class BaseSetAssoc : public BaseTags
+             blk->increaseRefCount();
+ 
+             // Update replacement data of accessed block
++            const bool stage1_lru = stage1::on() && dynamic_cast<replacement_policy::LRU*>(replacementPolicy);
++            const auto stage1_before = stage1_lru ? replacement_policy::LRU::stage1Stamp(blk->replacementData) : 0;
+             replacementPolicy->touch(blk->replacementData, pkt);
++            if (stage1::on()) stage1::recorder().event("metadata_touch",name(),{
++                {"rid",stage1::recorder().id(pkt->req)},{"line",pkt->getBlockAddr(blkSize)},
++                {"set",blk->getSet()},{"way",blk->getWay()},{"known_lru",stage1_lru},
++                {"before",stage1_before},{"after",stage1_lru ? replacement_policy::LRU::stage1Stamp(blk->replacementData) : 0}});
+         }
+ 
+         // The tag lookup latency is the same for a hit or a miss
+@@ -210,7 +219,13 @@ class BaseSetAssoc : public BaseTags
+         }
+ 
+         // Update replacement policy
++        const bool stage1_lru = stage1::on() && dynamic_cast<replacement_policy::LRU*>(replacementPolicy);
++        const auto stage1_before = stage1_lru ? replacement_policy::LRU::stage1Stamp(blk->replacementData) : 0;
+         replacementPolicy->reset(blk->replacementData, pkt);
++        if (stage1::on()) stage1::recorder().event("metadata_reset",name(),{
++            {"rid",stage1::recorder().id(pkt->req)},{"line",pkt->getBlockAddr(blkSize)},
++            {"set",blk->getSet()},{"way",blk->getWay()},{"known_lru",stage1_lru},
++            {"before",stage1_before},{"after",stage1_lru ? replacement_policy::LRU::stage1Stamp(blk->replacementData) : 0}});
+     }
+ 
+     void moveBlock(CacheBlk *src_blk, CacheBlk *dest_blk) override;
+diff --git a/src/python/pybind11/core.cc b/src/python/pybind11/core.cc
+index 4785307..a306f6b 100644
+--- a/src/python/pybind11/core.cc
++++ b/src/python/pybind11/core.cc
+@@ -63,6 +63,8 @@
+ 
+ namespace py = pybind11;
+ 
++#include "base/stage1_trace.hh"
++
+ namespace gem5
+ {
+ 
+@@ -420,6 +422,9 @@ pybind_init_core(py::module_ &m_native)
+         .def("listenersDisabled", &ListenSocket::allDisabled)
+         .def("listenersLoopbackOnly", &ListenSocket::loopbackOnly)
+         .def("seedRandom", [](uint64_t seed) { Random::reseedAll(seed); })
++        .def("stage1Marker", [](uint64_t phase) {
++            if (stage1::on()) stage1::recorder().event("roi_marker","cpu",{{"phase",phase}});
++        })
+ 
+         .def("fixClockFrequency", &fixClockFrequency)
+         .def("clockFrequencyFixed", &clockFrequencyFixed)

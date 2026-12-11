@@ -1,0 +1,265 @@
+{
+  "run": "equivalence/branch",
+  "population": "L1I nonmerged wrong-associated origins only; merged/unknown cases excluded",
+  "counts": {
+    "eligible_nonmerged_wrong_associated_fill": 195,
+    "fill_after_matching_fetch_squash": 175,
+    "eligible_nonmerged_wrong_associated_valid_eviction": 58,
+    "valid_eviction_after_matching_fetch_squash": 51
+  },
+  "examples": [
+    {
+      "event": "fill",
+      "request_id": 12,
+      "ancestor_seq": 63,
+      "request_issue_tick": 246753,
+      "request_issue_event_id": 137,
+      "fetch_squash_tick": 247419,
+      "fetch_squash_event_id": 146,
+      "cache_effect_tick": 297036,
+      "cache_effect_event_id": 204,
+      "line": 15872,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 208,
+        "tick": 297702,
+        "rid": 12,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 170,
+      "ancestor_seq": 565,
+      "request_issue_tick": 820845,
+      "request_issue_event_id": 1328,
+      "fetch_squash_tick": 858141,
+      "fetch_squash_event_id": 1399,
+      "cache_effect_tick": 871128,
+      "cache_effect_event_id": 1535,
+      "line": 107904,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 1546,
+        "tick": 871794,
+        "rid": 170,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 328,
+      "ancestor_seq": 994,
+      "request_issue_tick": 1135530,
+      "request_issue_event_id": 2829,
+      "fetch_squash_tick": 1137861,
+      "fetch_squash_event_id": 2852,
+      "cache_effect_tick": 1185813,
+      "cache_effect_event_id": 2886,
+      "line": 103744,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 2890,
+        "tick": 1186479,
+        "rid": 328,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 359,
+      "ancestor_seq": 1069,
+      "request_issue_tick": 1300365,
+      "request_issue_event_id": 3050,
+      "fetch_squash_tick": 1309689,
+      "fetch_squash_event_id": 3084,
+      "cache_effect_tick": 1350648,
+      "cache_effect_event_id": 3102,
+      "line": 11904,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 3106,
+        "tick": 1351314,
+        "rid": 359,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 362,
+      "ancestor_seq": 1102,
+      "request_issue_tick": 1364967,
+      "request_issue_event_id": 3133,
+      "fetch_squash_tick": 1365300,
+      "fetch_squash_event_id": 3141,
+      "cache_effect_tick": 1415250,
+      "cache_effect_event_id": 3186,
+      "line": 12160,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 3190,
+        "tick": 1415916,
+        "rid": 362,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 363,
+      "ancestor_seq": 1087,
+      "request_issue_tick": 1365633,
+      "request_issue_event_id": 3147,
+      "fetch_squash_tick": 1365966,
+      "fetch_squash_event_id": 3159,
+      "cache_effect_tick": 1418580,
+      "cache_effect_event_id": 3197,
+      "line": 7808,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 3201,
+        "tick": 1419246,
+        "rid": 363,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 487,
+      "ancestor_seq": 1540,
+      "request_issue_tick": 2251746,
+      "request_issue_event_id": 4063,
+      "fetch_squash_tick": 2253744,
+      "fetch_squash_event_id": 4073,
+      "cache_effect_tick": 2302029,
+      "cache_effect_event_id": 4099,
+      "line": 10688,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 4103,
+        "tick": 2302695,
+        "rid": 487,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 512,
+      "ancestor_seq": 1626,
+      "request_issue_tick": 2528469,
+      "request_issue_event_id": 4326,
+      "fetch_squash_tick": 2530800,
+      "fetch_squash_event_id": 4348,
+      "cache_effect_tick": 2578752,
+      "cache_effect_event_id": 4471,
+      "line": 11648,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 4475,
+        "tick": 2579418,
+        "rid": 512,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 558,
+      "ancestor_seq": 1756,
+      "request_issue_tick": 2698299,
+      "request_issue_event_id": 4617,
+      "fetch_squash_tick": 2699964,
+      "fetch_squash_event_id": 4626,
+      "cache_effect_tick": 2748582,
+      "cache_effect_event_id": 4644,
+      "line": 12352,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 4648,
+        "tick": 2749248,
+        "rid": 558,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 562,
+      "ancestor_seq": 1797,
+      "request_issue_tick": 2839158,
+      "request_issue_event_id": 4693,
+      "fetch_squash_tick": 2844819,
+      "fetch_squash_event_id": 4718,
+      "cache_effect_tick": 2889441,
+      "cache_effect_event_id": 4734,
+      "line": 6976,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 4738,
+        "tick": 2890107,
+        "rid": 562,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 566,
+      "ancestor_seq": 1821,
+      "request_issue_tick": 2897433,
+      "request_issue_event_id": 4754,
+      "fetch_squash_tick": 2902761,
+      "fetch_squash_event_id": 4770,
+      "cache_effect_tick": 2947716,
+      "cache_effect_event_id": 4787,
+      "line": 7104,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 4791,
+        "tick": 2948382,
+        "rid": 566,
+        "tid": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "event": "fill",
+      "request_id": 608,
+      "ancestor_seq": 2115,
+      "request_issue_tick": 3199797,
+      "request_issue_event_id": 5173,
+      "fetch_squash_tick": 3204792,
+      "fetch_squash_event_id": 5201,
+      "cache_effect_tick": 3250080,
+      "cache_effect_event_id": 5241,
+      "line": 14656,
+      "cpu_completion": {
+        "event": "fetch_complete",
+        "actor": "cpu",
+        "event_id": 5245,
+        "tick": 3250746,
+        "rid": 608,
+        "tid": 0,
+        "accepted": 0
+      }
+    }
+  ],
+  "causal_performance_claim": false
+}

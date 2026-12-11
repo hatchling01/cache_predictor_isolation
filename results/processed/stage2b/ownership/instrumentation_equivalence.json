@@ -1,0 +1,5 @@
+{
+  "stage1_aggregate_counts_equal": true,
+  "reference": "results/raw/stage2a/restore_targeted/events.counts.json",
+  "candidate": "results/raw/stage2b/ownership/registration_v1/events.counts.json"
+}

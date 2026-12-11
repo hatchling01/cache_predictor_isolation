@@ -1,0 +1,290 @@
+{
+  "name": "P2",
+  "exit_code": 0,
+  "host_wall_seconds": 96.47929104100001,
+  "mode": "aggregate",
+  "restore": true,
+  "peak_rss_kib": 17033472,
+  "guest_ids": [
+    [
+      0,
+      1136,
+      1129,
+      0
+    ],
+    [
+      1,
+      1137,
+      1136,
+      0
+    ]
+  ],
+  "validated_turns": 12,
+  "scheduler_switches": 51,
+  "direct_switches_between_domains": 11,
+  "scheduler_markers": 12,
+  "roi_intervals": [
+    {
+      "index": 0,
+      "end_kind": "workbegin",
+      "domain": 0,
+      "tick": 2867193943992,
+      "instructions": 1555650,
+      "user_instructions": 212674,
+      "cycles": 4677461,
+      "l1i_misses": 18867
+    },
+    {
+      "index": 1,
+      "end_kind": "workend",
+      "domain": 0,
+      "tick": 2867194173429,
+      "instructions": 381,
+      "user_instructions": 381,
+      "cycles": 689,
+      "l1i_misses": 2
+    },
+    {
+      "index": 2,
+      "end_kind": "workbegin",
+      "domain": 1,
+      "tick": 2867376523563,
+      "instructions": 140748,
+      "user_instructions": 5139,
+      "cycles": 547598,
+      "l1i_misses": 1732
+    },
+    {
+      "index": 3,
+      "end_kind": "workend",
+      "domain": 1,
+      "tick": 2867376823596,
+      "instructions": 371,
+      "user_instructions": 371,
+      "cycles": 901,
+      "l1i_misses": 5
+    },
+    {
+      "index": 4,
+      "end_kind": "workbegin",
+      "domain": 0,
+      "tick": 2867448007008,
+      "instructions": 45184,
+      "user_instructions": 2893,
+      "cycles": 213764,
+      "l1i_misses": 1031
+    },
+    {
+      "index": 5,
+      "end_kind": "workend",
+      "domain": 0,
+      "tick": 2867448089259,
+      "instructions": 393,
+      "user_instructions": 393,
+      "cycles": 247,
+      "l1i_misses": 3
+    },
+    {
+      "index": 6,
+      "end_kind": "workbegin",
+      "domain": 1,
+      "tick": 2867529837762,
+      "instructions": 44575,
+      "user_instructions": 2775,
+      "cycles": 245491,
+      "l1i_misses": 1750
+    },
+    {
+      "index": 7,
+      "end_kind": "workend",
+      "domain": 1,
+      "tick": 2867530041558,
+      "instructions": 374,
+      "user_instructions": 374,
+      "cycles": 612,
+      "l1i_misses": 4
+    },
+    {
+      "index": 8,
+      "end_kind": "workbegin",
+      "domain": 0,
+      "tick": 2867597708490,
+      "instructions": 40640,
+      "user_instructions": 2900,
+      "cycles": 203204,
+      "l1i_misses": 870
+    },
+    {
+      "index": 9,
+      "end_kind": "workend",
+      "domain": 0,
+      "tick": 2867597856675,
+      "instructions": 381,
+      "user_instructions": 381,
+      "cycles": 445,
+      "l1i_misses": 2
+    },
+    {
+      "index": 10,
+      "end_kind": "workbegin",
+      "domain": 1,
+      "tick": 2867651292852,
+      "instructions": 34087,
+      "user_instructions": 2775,
+      "cycles": 160469,
+      "l1i_misses": 753
+    },
+    {
+      "index": 11,
+      "end_kind": "workend",
+      "domain": 1,
+      "tick": 2867651443368,
+      "instructions": 371,
+      "user_instructions": 371,
+      "cycles": 452,
+      "l1i_misses": 4
+    },
+    {
+      "index": 12,
+      "end_kind": "workbegin",
+      "domain": 0,
+      "tick": 2867718202875,
+      "instructions": 40301,
+      "user_instructions": 2900,
+      "cycles": 200479,
+      "l1i_misses": 762
+    },
+    {
+      "index": 13,
+      "end_kind": "workend",
+      "domain": 0,
+      "tick": 2867718319425,
+      "instructions": 382,
+      "user_instructions": 382,
+      "cycles": 350,
+      "l1i_misses": 3
+    },
+    {
+      "index": 14,
+      "end_kind": "workbegin",
+      "domain": 1,
+      "tick": 2867771547477,
+      "instructions": 34087,
+      "user_instructions": 2775,
+      "cycles": 159844,
+      "l1i_misses": 733
+    },
+    {
+      "index": 15,
+      "end_kind": "workend",
+      "domain": 1,
+      "tick": 2867771687004,
+      "instructions": 403,
+      "user_instructions": 403,
+      "cycles": 419,
+      "l1i_misses": 3
+    },
+    {
+      "index": 16,
+      "end_kind": "workbegin",
+      "domain": 0,
+      "tick": 2867838358932,
+      "instructions": 40301,
+      "user_instructions": 2900,
+      "cycles": 200216,
+      "l1i_misses": 757
+    },
+    {
+      "index": 17,
+      "end_kind": "workend",
+      "domain": 0,
+      "tick": 2867838439851,
+      "instructions": 382,
+      "user_instructions": 382,
+      "cycles": 243,
+      "l1i_misses": 2
+    },
+    {
+      "index": 18,
+      "end_kind": "workbegin",
+      "domain": 1,
+      "tick": 2867891556348,
+      "instructions": 34087,
+      "user_instructions": 2775,
+      "cycles": 159509,
+      "l1i_misses": 721
+    },
+    {
+      "index": 19,
+      "end_kind": "workend",
+      "domain": 1,
+      "tick": 2867891692212,
+      "instructions": 403,
+      "user_instructions": 403,
+      "cycles": 408,
+      "l1i_misses": 3
+    },
+    {
+      "index": 20,
+      "end_kind": "workbegin",
+      "domain": 0,
+      "tick": 2867958323181,
+      "instructions": 40301,
+      "user_instructions": 2900,
+      "cycles": 200093,
+      "l1i_misses": 754
+    },
+    {
+      "index": 21,
+      "end_kind": "workend",
+      "domain": 0,
+      "tick": 2867958401436,
+      "instructions": 393,
+      "user_instructions": 393,
+      "cycles": 235,
+      "l1i_misses": 2
+    },
+    {
+      "index": 22,
+      "end_kind": "workbegin",
+      "domain": 1,
+      "tick": 2868050702376,
+      "instructions": 55101,
+      "user_instructions": 3951,
+      "cycles": 277180,
+      "l1i_misses": 937
+    },
+    {
+      "index": 23,
+      "end_kind": "workend",
+      "domain": 1,
+      "tick": 2868050861217,
+      "instructions": 366,
+      "user_instructions": 366,
+      "cycles": 477,
+      "l1i_misses": 3
+    }
+  ],
+  "body_user_instructions": [
+    381,
+    371,
+    393,
+    374,
+    381,
+    371,
+    382,
+    403,
+    382,
+    403,
+    393,
+    366
+  ],
+  "body_instructions": 4600,
+  "body_user_instructions_total": 4600,
+  "body_cycles": 5478,
+  "o3_host_seconds": 63.53425563000002,
+  "o3_total_instructions": 11817422,
+  "o3_instructions_per_host_second": 186000.7941042119,
+  "restore_or_instantiate_seconds": 32.12840097499998,
+  "cache_and_predictor_configuration_verified": true
+}

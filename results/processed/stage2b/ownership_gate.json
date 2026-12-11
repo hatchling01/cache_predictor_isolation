@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "guest-assisted pinned single-core fork workload only",
+  "previous_gate": "UNRESOLVED at ab872cf",
+  "online_mechanism": "non-speculative workbegin domain/CR3 registration",
+  "os_cooperation_required": true,
+  "pid_observer": "independent guest ftrace corroborates declared domain at each registration; numeric PID is not read online",
+  "registered_processes": {
+    "A": {
+      "pid": 1136,
+      "cr3": "0x19f54000"
+    },
+    "B": {
+      "pid": 1137,
+      "cr3": "0x19f44000"
+    }
+  },
+  "predictions": 4390866,
+  "known_prediction_fraction": 0.960163667030604,
+  "unknown_predictions": 174916,
+  "pc_privilege_ambiguous_predictions": 8090,
+  "ownership_mismatches": 0,
+  "nonhost_counters_compared": 43184,
+  "nonhost_counter_differences": 0,
+  "kernel_debug_info_required": false,
+  "evidence": "results/processed/stage2b/ownership/registration_v1_validation.json",
+  "historical_probe": "results/raw/stage2b/ownership_probe.json",
+  "limitations": [
+    "unknown/ambiguous predictions remain unknown",
+    "PID is corroborated by ftrace, not read by the observer",
+    "guest registration is required; arbitrary scheduling/task reuse unsupported",
+    "pending branches at simulation exit are censored, not falsely marked committed"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "documentation_links_checked": 16,
+  "broken_links": [],
+  "svg_files_validated": 14,
+  "secret_pattern_scan": "No matches in selected submission files; not a comprehensive historical forensic audit",
+  "tracked_oversized_files": [],
+  "history_publication_blocker": "Original history preserved separately; this fresh snapshot contains no historical oversized objects.",
+  "original_results_modified": false,
+  "new_simulations": 0,
+  "compilations": 0,
+  "offline_verify_seconds": 7.416186004000338,
+  "verification_scope": "Historical evidence-archive check; current clean-release checks and hashes are separate."
+}

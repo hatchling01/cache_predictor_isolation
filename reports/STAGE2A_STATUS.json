@@ -1,0 +1,64 @@
+{
+  "stage": "2A",
+  "status": "PASS",
+  "criteria": [
+    {
+      "number": 1,
+      "status": "PASS",
+      "evidence": "570 prior tracked files, two executables, sixteen Stage 1 trace archives and both clean source trees verified unchanged"
+    },
+    {
+      "number": 2,
+      "status": "PASS",
+      "evidence": "Official Linux 5.4.49 / Ubuntu 18.04 image boots and guest shell commands complete under the existing executable"
+    },
+    {
+      "number": 3,
+      "status": "PASS",
+      "evidence": "O3 take-over, one core, TournamentBP, 32/32/512 KiB, eight ways, 64-byte lines and LRU verified in generated configuration and native counters"
+    },
+    {
+      "number": 4,
+      "status": "PASS",
+      "evidence": "Two fork-created guest processes (PIDs 1136 and 1137), CPU affinity zero, twelve deterministic turns, 12 independently correlated scheduler markers"
+    },
+    {
+      "number": 5,
+      "status": "PASS",
+      "evidence": "PID/address-space/kernel semantics documented; actual CR3 write observed; hardware ThreadID and ExecAsid explicitly rejected as process identifiers"
+    },
+    {
+      "number": 6,
+      "status": "PASS",
+      "evidence": "24 ordered guest work markers and native retired-user counters checked; twelve bodies retire 4600 user instructions in 5273 cycles"
+    },
+    {
+      "number": 7,
+      "status": "PASS",
+      "evidence": "Boot plus two restored runs reproduce all marker counters; two comparisons of 43184 non-host counters each have zero differences"
+    },
+    {
+      "number": 8,
+      "status": "PASS",
+      "evidence": "Download, boot, checkpoint, restore, O3, memory, instrumentation and bounded trace costs measured and recorded separately from extrapolations"
+    }
+  ],
+  "successful_full_system_runs": 3,
+  "preserved_other_attempts": 6,
+  "methodology": "Full-system Linux scheduler context switches between fork-created process domains; separate shared kernel domain for future ownership semantics. No isolation implemented.",
+  "source_changes_required": false,
+  "new_simulator_builds": 0,
+  "previous_stages_preserved": true,
+  "stage2b_started": false,
+  "remaining_stage2a_blockers": [],
+  "limitations": [
+    "Only one targeted CR3 write directly sampled; no complete CR3-to-PID map or automatic fetch-time domain owner is implemented.",
+    "No per-domain predictor ownership mechanism or security isolation claim.",
+    "Guest kernel uses mem=512M over the original 16 GiB DDR4 backing; restoration therefore touches roughly 16 GiB host memory.",
+    "Checkpoint restores architecture, devices and memory, not classic cache lines/LRU or Tournament state.",
+    "Per-body retired user instructions are measured; exact retired-user counts between every raw scheduler switch are not available.",
+    "Outstanding predictions/fetches at each domain boundary have not been individually enumerated in FS; Stage 1 lifetime handling remains applicable.",
+    "No statistically precise host overhead or final workload performance claim."
+  ],
+  "costs_file": "results/processed/stage2a/computational_costs.json"
+}

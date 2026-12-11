@@ -1,0 +1,20 @@
+[
+  {
+    "label": "B_i256_P0M_s11_repeat",
+    "reference": "B_i256_P0M_s11",
+    "checks": {
+      "outputs": true,
+      "measured_turn_user_instructions": true,
+      "roi": true,
+      "total_main": true,
+      "end_to_end": true,
+      "phase_bounds": true,
+      "ownership": true,
+      "banks": true,
+      "per_turn": true,
+      "post_transition_windows": true
+    },
+    "all_equal": true,
+    "interpretation": "Exact deterministic replay, not independent statistical sample"
+  }
+]

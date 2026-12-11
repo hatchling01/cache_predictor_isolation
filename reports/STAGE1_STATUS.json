@@ -1,0 +1,89 @@
+{
+  "stage": 1,
+  "status": "PASS",
+  "scope": "Validated single-core X86 classic-cache request-level ancestry and consumer provenance; mixed/unknown explicitly excluded from attributable fraction.",
+  "criteria": [
+    {
+      "number": 1,
+      "status": "PASS",
+      "evidence": "138 original tracked artifacts and reference executable hashes preserved; environment/stage1_integrity.json"
+    },
+    {
+      "number": 2,
+      "status": "PASS",
+      "evidence": "Separate instrumented worktree compiled successfully; logs/stage1/build.log; clean-patch reconstruction matches ten source files"
+    },
+    {
+      "number": 3,
+      "status": "PASS",
+      "evidence": "12 original/off/aggregate/trace comparisons across four Stage 0 workloads; no architectural or output differences"
+    },
+    {
+      "number": 4,
+      "status": "PASS",
+      "evidence": "Prediction, IEW resolution, recovery, retirement and discard populations reconciled; eight independent Python tests"
+    },
+    {
+      "number": 5,
+      "status": "PASS",
+      "evidence": "All cache levels reconcile against compatible native counters; L1I independent unfiltered LRU replay"
+    },
+    {
+      "number": 6,
+      "status": "PASS",
+      "evidence": "Request-level ancestry and consumer provenance established; baseline L1I coverage 93.9458%; mixed and unknown retained"
+    },
+    {
+      "number": 7,
+      "status": "PASS",
+      "evidence": "342 native accounting checks; 495 event partitions; 90 metadata partitions; 16 lossless trace checks"
+    },
+    {
+      "number": 8,
+      "status": "PASS",
+      "evidence": "A-F original directed tests and G/H version 2 demonstrate all eight intended behaviors; original G/H negatives retained"
+    },
+    {
+      "number": 9,
+      "status": "PASS",
+      "evidence": "Three dumps and exact ROI markers validated; resident cache state preserved and crossing requests explicitly retained"
+    },
+    {
+      "number": 10,
+      "status": "PASS",
+      "evidence": "Full-system Linux actual scheduler transitions recommended; source-grounded explicit-transition alternative documented"
+    },
+    {
+      "number": 11,
+      "status": "PASS",
+      "evidence": "Three MiBench applications compiled, simulated and independently output-validated"
+    },
+    {
+      "number": 12,
+      "status": "PASS",
+      "evidence": "Scripts, patches, manifests, raw statistics, local lossless traces, figures, reports and inventory preserved"
+    }
+  ],
+  "upstream_commit": "fed0e07e930fecf1e73dce94dd44e69a5bf70c46",
+  "instrumented_commit": "6beab15986c8198fadbc4c7fb0eb1d6ba6b72242",
+  "reference_executable_sha256": "a1b5d72727e85d1edbb1ade52726d24d20a5430d2646c4094b343a63683bf2ea",
+  "instrumented_executable_sha256": "66634163e7d62823559a8e8cd00e5bbea3d54fce93d18fd95fd91a4742f86d47",
+  "successful_runs": 30,
+  "preserved_failed_simulation_attempts": 1,
+  "architectural_comparisons": 12,
+  "native_accounting_checks": 342,
+  "successful_detailed_traces": 15,
+  "independent_python_tests": 8,
+  "remaining_stage1_blockers": [],
+  "limitations": [
+    "No byte-exclusive wrong-path classification for all traffic; mixed/unknown and merged origins retained.",
+    "No avoidable-miss or execution-cost counterfactual; unfiltered LRU validation only.",
+    "No full-system boot, real scheduler experiment, domain isolation, multicore or alternative policy implemented.",
+    "Applications measured whole-program in aggregate mode; no application-level speculative attribution.",
+    "Single-trial host overhead; no confidence intervals or statistically established speedups.",
+    "Patch reconstructed against clean pinned source; a second full clean compilation was not performed.",
+    "Large gzip event traces are local artifacts excluded from Git; their sizes and hashes are inventoried."
+  ],
+  "stage0_preserved": true,
+  "stage2_started": false
+}

@@ -1,0 +1,173 @@
+{
+  "stage": "2B",
+  "substage": "2B.2",
+  "status": "PASS",
+  "acceptance_passed": true,
+  "scope": "Conditional-direction state only; cooperative single-core coupled X86 nopti/nokaslr workload without address-space reuse",
+  "project_base": "6d202cd",
+  "source": {
+    "source_commit": "030b98be3d6f436035be178e8b9b3072aca64250",
+    "source_directory": "/home/USER/cache_predictor_isolation/simulator/gem5-stage2b",
+    "base_commit": "c910cba1621f405473e23e426f9eee606ee28068",
+    "executable_sha256": "69237a19bdca8e1cec598bbee9823043d229746f410372b1d860a48c7cef9292",
+    "patch_sha256": "c200177d83b69ea600e67e0b5b5fcda4577be588a7cb68be4147000e542e571f"
+  },
+  "preserved_observer": {
+    "path": "/home/USER/cache_predictor_isolation/simulator/gem5-stage2b/build/X86/gem5.stage2b1.opt",
+    "sha256": "344507cfe3041476fa4de8fe7664766726d8ce4c781dc7b2c5c3c2a13aa4fedb",
+    "source_commit": "c910cba1621f405473e23e426f9eee606ee28068",
+    "original_observer_metadata": "patches/stage2b/ownership_source.json"
+  },
+  "configurations": [
+    "P0",
+    "P0M",
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "functional_ownership_independent_of_logging": true,
+  "immutable_prediction_owner_and_bank": true,
+  "hardware_thread_id_unchanged": true,
+  "kernel_and_unknown_dedicated_full_banks": true,
+  "component_status": "PASS",
+  "component_counted_assertions": 3399,
+  "independent_reference_events": 3200,
+  "component_header_sha256": "b7c7172312ba48ce02c8f44bcf55d00b2d36e429eab88567ea50c7cd7bf17b40",
+  "fixed_A_vary_B_private_trajectories": "PASS for P2/P3, B event multiplicities 0/1/7",
+  "p1_stale_rejection": "All speculate/recover/commit/squash paths forced and checked in production-core component tests; none encountered in the five FS samples",
+  "full_system_status": "PASS",
+  "successful_restores": 5,
+  "independently_checked_registrations": 60,
+  "p0_reference_counters_compared": 43184,
+  "p0_reference_differences": 0,
+  "bank_routing_violations": 0,
+  "stage1_instrumentation_accounting": "PASS all five runs; complete P0 aggregate JSON equals Stage 2B.1 reference",
+  "all_cache_configuration_sections_identical_to_reference": true,
+  "cache_replacement": "unchanged LRU",
+  "pipeline_serialization_added": false,
+  "physical_reset_latency_modeled": false,
+  "storage": {
+    "full_bank": {
+      "entries": {
+        "local": 2048,
+        "history": 2048,
+        "global_": 8192,
+        "choice": 8192
+      },
+      "local_history_width": 11,
+      "global_history_width": 13,
+      "bits": {
+        "local_counters": 4096,
+        "local_histories": 22528,
+        "global_counters": 16384,
+        "global_history": 13,
+        "choice_counters": 16384
+      },
+      "total_bits": 59405
+    },
+    "half_bank": {
+      "entries": {
+        "local": 1024,
+        "history": 1024,
+        "global_": 4096,
+        "choice": 4096
+      },
+      "local_history_width": 10,
+      "global_history_width": 12,
+      "bits": {
+        "local_counters": 2048,
+        "local_histories": 10240,
+        "global_counters": 8192,
+        "global_history": 12,
+        "choice_counters": 8192
+      },
+      "total_bits": 28684
+    },
+    "configurations": [
+      {
+        "mode": "P0",
+        "user_bits": 59405,
+        "kernel_bits": 0,
+        "unknown_bits": 0,
+        "bank_control_bits": 0,
+        "ownership_registry_bits": 0,
+        "persistent_control_bits": 0,
+        "persistent_total_bits": 59405,
+        "additional_routing_tag_bits_per_live_history": 0
+      },
+      {
+        "mode": "P0M",
+        "user_bits": 59405,
+        "kernel_bits": 59405,
+        "unknown_bits": 59405,
+        "bank_control_bits": 0,
+        "ownership_registry_bits": 130,
+        "persistent_control_bits": 130,
+        "persistent_total_bits": 178345,
+        "additional_routing_tag_bits_per_live_history": 4
+      },
+      {
+        "mode": "P1",
+        "user_bits": 59405,
+        "kernel_bits": 59405,
+        "unknown_bits": 59405,
+        "bank_control_bits": 66,
+        "ownership_registry_bits": 130,
+        "persistent_control_bits": 196,
+        "persistent_total_bits": 178411,
+        "additional_routing_tag_bits_per_live_history": 68
+      },
+      {
+        "mode": "P2",
+        "user_bits": 57368,
+        "kernel_bits": 59405,
+        "unknown_bits": 59405,
+        "bank_control_bits": 0,
+        "ownership_registry_bits": 130,
+        "persistent_control_bits": 130,
+        "persistent_total_bits": 176308,
+        "additional_routing_tag_bits_per_live_history": 4
+      },
+      {
+        "mode": "P3",
+        "user_bits": 118810,
+        "kernel_bits": 59405,
+        "unknown_bits": 59405,
+        "bank_control_bits": 0,
+        "ownership_registry_bits": 130,
+        "persistent_control_bits": 130,
+        "persistent_total_bits": 237750,
+        "additional_routing_tag_bits_per_live_history": 4
+      }
+    ],
+    "control_definition": "Functional routing in non-P0 modes: two fixed A/B registry slots, each 64-bit raw CR3 plus valid bit = 130 bits; labels implicit in slot. P1 additionally uses 2-bit last protected identity (none/A/B) and 64-bit user-bank generation. P0 ownership tracking is audit-only. Initial activation is not a reset. Generation exhaustion is rejected.",
+    "dynamic_tag_definition": "Non-P0: 2-bit original owner plus 2-bit bank identity; P1 also 64-bit saved generation. Add tag_bits*N_live separately; do not include them in table entry budget.",
+    "exclusions": "Existing recovery snapshots, transient C++ maps/objects, diagnostic counters/hashes/write versions, dormant legacy vectors in banked modes and unused audit bank in legacy P0 are simulator bookkeeping, not additional active modeled tables. No physical hardware packing/latency or area model is claimed.",
+    "p2_user_entry_budget_matches_p0m": true,
+    "p2_user_bit_budget_matches_p0m": false,
+    "p2_user_bit_difference": -2037,
+    "reset_bits_per_event": 59405,
+    "logical_reset_latency_cycles": 0
+  },
+  "compilation": {
+    "builds": 1,
+    "host_seconds": 239.498982761,
+    "peak_rss_kib": 8602460
+  },
+  "simulation": {
+    "runs": 5,
+    "total_host_seconds": 481.138672061,
+    "maximum_rss_kib": 17033472
+  },
+  "remaining_limitations": [
+    "Trusted guest registration and pinned workload only; no exec/address reuse/shared-mm/KPTI/multicore/decoupled frontend support.",
+    "Unknown remains unknown and uses U; the unregistered prefix has no user-specific isolation claim.",
+    "Five pending predictions at final exit per run are censored.",
+    "Real serializing OS switches did not exercise stale-generation paths; component tests force them.",
+    "Logical storage/tags exclude C++ audit memory, dormant vectors and physical implementation costs.",
+    "No full predictor isolation, timing noninterference, Spectre immunity or representative performance claim."
+  ],
+  "evidence": "results/processed/stage2b/isolation/validation.json",
+  "stage2c_started": false,
+  "next_operation": "Stop after validated Stage 2B.2; await instructions."
+}

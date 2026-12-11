@@ -1,0 +1,33 @@
+{
+  "resource_download_bytes": 714677603,
+  "unpacked_resources_bytes": 2174041560,
+  "download_unpack_hash_seconds": 142.59114789199884,
+  "linux_boot_seconds_excluding_instantiation": 5.909333197998421,
+  "boot_to_exit_including_instantiation_seconds": 6.449428545998671,
+  "checkpoint_creation_seconds": 28.120595750000575,
+  "checkpoint_bytes": 62036139,
+  "restore_instantiate_seconds": 34.43277007600045,
+  "aggregate_o3_host_seconds": 58.79228121599954,
+  "off_o3_host_seconds": 55.41160074399886,
+  "aggregate_over_off_ratio_single_trial": 1.061010337665923,
+  "aggregate_o3_instructions": 11816021,
+  "aggregate_o3_instructions_per_host_second": 200979.12099359784,
+  "boot_peak_rss_kib": 381184,
+  "restore_peak_rss_kib": 17032960,
+  "targeted_run_peak_rss_kib": 17033728,
+  "targeted_o3_host_seconds": 210.68618713700016,
+  "targeted_trace_host_interval_seconds": 153.0496793279999,
+  "trace_uncompressed_bytes": 94243574,
+  "trace_gzip_bytes": 11906643,
+  "extrapolated_host_seconds_at_measured_aggregate_rate": {
+    "10000000": 49.75641226094599,
+    "100000000": 497.56412260945996,
+    "1000000000": 4975.641226094599
+  },
+  "caveats": [
+    "Single trial per mode; overhead includes framework statistics/console costs.",
+    "KVM usePerf=False: boot instruction/cycle counts are unavailable, not zero measurements.",
+    "Instruction-rate extrapolations are not measured durations and do not transfer automatically to other workloads.",
+    "KVM calibrated guest TSC and O3 time need not share a frequency; ftrace timestamps are used for ordering, not cycle cost."
+  ]
+}

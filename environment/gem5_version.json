@@ -1,0 +1,15 @@
+{
+  "release": "v26.0.0.0",
+  "commit_sha": "fed0e07e930fecf1e73dce94dd44e69a5bf70c46",
+  "repository_url": "https://github.com/gem5/gem5",
+  "release_url": "https://github.com/gem5/gem5/releases/tag/v26.0.0.0",
+  "source_directory": "/home/USER/cache_predictor_isolation/simulator/gem5",
+  "executable": "/home/USER/cache_predictor_isolation/simulator/gem5/build/X86/gem5.opt",
+  "build_configuration": "X86 optimized (build_opts/X86); default MESI_Two_Level Ruby support compiled but baseline uses classic caches",
+  "build_command": "scons build/X86/gem5.opt -j 4",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "source_worktree_clean": true,
+  "status": "built",
+  "version_output": "Build information:\n\ngem5 version 26.0.0.0\ncompiled Dec  8 2026 23:41:57\nbuild options:\n    ARMLMD_LICENSE_COUNT = 0\n    ARMLMD_LICENSE_FILE = \n    BATCH = False\n    BATCH_CMD = \n    BUILD_GPU = False\n    BUILD_ISA = True\n    HAVE_CAPSTONE = False\n    HAVE_DEPRECATED_NAMESPACE = True\n    HAVE_FENV = True\n    HAVE_HDF5 = False\n    HAVE_KVM = True\n    HAVE_PERF_ATTR_EXCLUDE_HOST = 1\n    HAVE_PNG = False\n    HAVE_POSIX_CLOCK = True\n    HAVE_PROTOBUF = True\n    HAVE_SYSTEMC = True\n    HAVE_TUNTAP = True\n    HAVE_VALGRIND = False\n    HAVE_ZSTD = True\n    KVM_ISA = x86\n    M5_BUILD_CACHE = \n    MAXCORE_HOME = \n    NUMBER_BITS_PER_SET = 128\n    PROTOCOL = MESI_Two_Level\n    PVLIB_FLAVOR = \n    PVLIB_HOME = \n    RUBY = True\n    RUBY_PROTOCOL_CHI = False\n    RUBY_PROTOCOL_GPU_VIPER = False\n    RUBY_PROTOCOL_Garnet_standalone = False\n    RUBY_PROTOCOL_MESI_Three_Level = False\n    RUBY_PROTOCOL_MESI_Three_Level_HTM = False\n    RUBY_PROTOCOL_MESI_Two_Level = True\n    RUBY_PROTOCOL_MI_example = False\n    RUBY_PROTOCOL_MOESI_AMD_Base = False\n    RUBY_PROTOCOL_MOESI_CMP_directory = False\n    RUBY_PROTOCOL_MOESI_CMP_token = False\n    RUBY_PROTOCOL_MOESI_hammer = False\n    RUBY_PROTOCOL_MSI = False\n    SIMGEN = \n    SLICC_HTML = False\n    TARGET_GPU_ISA = \n    TLM_PATH = \n    USE_ARM_FASTMODEL = False\n    USE_ARM_ISA = False\n    USE_CAPSTONE = False\n    USE_EFENCE = False\n    USE_KVM = True\n    USE_MIPS_ISA = False\n    USE_MULTIPLE_PROTOCOLS = True\n    USE_POSIX_CLOCK = False\n    USE_POWER_ISA = False\n    USE_RISCV_ISA = False\n    USE_SPARC_ISA = False\n    USE_SYSTEMC = True\n    USE_TEST_OBJECTS = False\n    USE_X86_ISA = True\n    VEGA_GPU_ISA = False",
+  "binary_sha256": "a1b5d72727e85d1edbb1ade52726d24d20a5430d2646c4094b343a63683bf2ea"
+}

@@ -1,0 +1,13 @@
+name,scope,event,timing,count,denominator
+equivalence/branch,whole_program,cache_hit,before,114154,126645
+equivalence/branch,whole_program,fill,before,21,195
+equivalence/branch,whole_program,valid_eviction,before,8,58
+equivalence/branch,whole_program,metadata_touch,before,114154,126645
+equivalence/branch,whole_program,cache_hit,after,12491,126645
+equivalence/branch,whole_program,fill,after,174,195
+equivalence/branch,whole_program,valid_eviction,after,50,58
+equivalence/branch,whole_program,metadata_touch,after,12491,126645
+equivalence/branch,whole_program,cache_hit,unobserved_resolution,0,126645
+equivalence/branch,whole_program,fill,unobserved_resolution,0,195
+equivalence/branch,whole_program,valid_eviction,unobserved_resolution,0,58
+equivalence/branch,whole_program,metadata_touch,unobserved_resolution,0,126645

@@ -1,0 +1,16 @@
+{
+  "qsort": {
+    "output_elements": 10000,
+    "descending_order_verified": true
+  },
+  "dijkstra": {
+    "paths_verified": 20,
+    "independent_heap_shortest_paths": true
+  },
+  "patricia": {
+    "found_records_verified": 10440,
+    "distinct_keys_including_default": 451,
+    "independent_membership_check": true,
+    "upstream_expected_exit": 1
+  }
+}

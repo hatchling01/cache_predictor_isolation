@@ -1,0 +1,740 @@
+{
+  "A": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/A",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 172064,
+      "cycles": 98533,
+      "ipc": 1.7462575989769924,
+      "branch_mispredictions": 43,
+      "committed_branches": 24583,
+      "host_wall_seconds": 4.640535133000412,
+      "trace_bytes": 133371112,
+      "trace_gzip_bytes": 14222532,
+      "branch_mpki": 0.24990701134461596,
+      "l1i_misses": 3,
+      "l1i_mpki": 0.01743537288450809,
+      "l1i_replacements": 1,
+      "l1d_misses": 0,
+      "l1d_mpki": 0.0,
+      "l1d_replacements": 0,
+      "l2_misses": 1,
+      "l2_mpki": 0.005811790961502697,
+      "l2_replacements": 0,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.dcache.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 634,
+      "l1i_attribution_coverage_whole_run": 0.9795583757426058,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 2,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 2,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 458,
+        "1": 458,
+        "2": 459,
+        "3": 459
+      },
+      "effects_with_pre_roi_fetch_origin": [
+        {
+          "cache": "system.l2",
+          "event": "lower_transaction",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "invalid_allocation",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "invalid_allocation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "B": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/B",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 167969,
+      "cycles": 151649,
+      "ipc": 1.1076169312029753,
+      "branch_mispredictions": 4127,
+      "committed_branches": 28680,
+      "host_wall_seconds": 5.235553376000098,
+      "trace_bytes": 153473345,
+      "trace_gzip_bytes": 16961264,
+      "branch_mpki": 24.570009942310783,
+      "l1i_misses": 2,
+      "l1i_mpki": 0.011906959022200524,
+      "l1i_replacements": 1,
+      "l1d_misses": 0,
+      "l1d_mpki": 0.0,
+      "l1d_replacements": 0,
+      "l2_misses": 0,
+      "l2_mpki": 0.0,
+      "l2_replacements": 0,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.dcache.overallMisses::total",
+        "system.l2.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 633,
+      "l1i_attribution_coverage_whole_run": 0.9222413188940246,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 2,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 2,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 459,
+        "1": 459,
+        "2": 460,
+        "3": 460
+      },
+      "effects_with_pre_roi_fetch_origin": [
+        {
+          "cache": "system.l2",
+          "event": "lower_transaction",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "invalid_allocation",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "invalid_allocation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "C": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/C",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 397342,
+      "cycles": 245176,
+      "ipc": 1.6206398668711457,
+      "branch_mispredictions": 4115,
+      "committed_branches": 45061,
+      "host_wall_seconds": 6.4012236829994436,
+      "trace_bytes": 186262848,
+      "trace_gzip_bytes": 20951718,
+      "branch_mpki": 10.356317731324653,
+      "l1i_misses": 2,
+      "l1i_mpki": 0.005033447257022918,
+      "l1i_replacements": 1,
+      "l1d_misses": 0,
+      "l1d_mpki": 0.0,
+      "l1d_replacements": 0,
+      "l2_misses": 0,
+      "l2_mpki": 0.0,
+      "l2_replacements": 0,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.dcache.overallMisses::total",
+        "system.l2.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 634,
+      "l1i_attribution_coverage_whole_run": 0.9540000776588446,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 2,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 2,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 458,
+        "1": 458,
+        "2": 459,
+        "3": 459
+      },
+      "effects_with_pre_roi_fetch_origin": [
+        {
+          "cache": "system.l2",
+          "event": "lower_transaction",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "invalid_allocation",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "invalid_allocation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "D": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/D",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 783593,
+      "cycles": 416009,
+      "ipc": 1.8835962683499636,
+      "branch_mispredictions": 763,
+      "committed_branches": 2345,
+      "host_wall_seconds": 4.631429546000618,
+      "trace_bytes": 120864332,
+      "trace_gzip_bytes": 13790696,
+      "branch_mpki": 0.9737197754446505,
+      "l1i_misses": 12319,
+      "l1i_mpki": 15.721171577591939,
+      "l1i_replacements": 12318,
+      "l1d_misses": 0,
+      "l1d_mpki": 0.0,
+      "l1d_replacements": 0,
+      "l2_misses": 1,
+      "l2_mpki": 0.0012761727070047845,
+      "l2_replacements": 0,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.dcache.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 1655,
+      "l1i_attribution_coverage_whole_run": 0.9754864730377393,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 1,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 1,
+      "unresolved_branches_end": 1,
+      "resident_l1i_lines_by_marker": {
+        "0": 512,
+        "1": 512,
+        "2": 512,
+        "3": 512
+      },
+      "effects_with_pre_roi_fetch_origin": []
+    }
+  },
+  "E": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/E",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 52896,
+      "cycles": 44868,
+      "ipc": 1.1789248462155657,
+      "branch_mispredictions": 902,
+      "committed_branches": 3847,
+      "host_wall_seconds": 3.3815437289995316,
+      "trace_bytes": 95473125,
+      "trace_gzip_bytes": 10548529,
+      "branch_mpki": 17.052329098608592,
+      "l1i_misses": 1024,
+      "l1i_mpki": 19.358741681790683,
+      "l1i_replacements": 1024,
+      "l1d_misses": 0,
+      "l1d_mpki": 0.0,
+      "l1d_replacements": 0,
+      "l2_misses": 0,
+      "l2_mpki": 0.0,
+      "l2_replacements": 0,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.dcache.overallMisses::total",
+        "system.l2.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 640,
+      "l1i_attribution_coverage_whole_run": 0.9651688283058383,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 2,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 2,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 457,
+        "1": 457,
+        "2": 458,
+        "3": 458
+      },
+      "effects_with_pre_roi_fetch_origin": [
+        {
+          "cache": "system.l2",
+          "event": "lower_transaction",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "invalid_allocation",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "invalid_allocation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "F": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/F",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 536919,
+      "cycles": 149134,
+      "ipc": 3.600245416873416,
+      "branch_mispredictions": 175,
+      "committed_branches": 3006,
+      "host_wall_seconds": 10.612681576000796,
+      "trace_bytes": 231962713,
+      "trace_gzip_bytes": 25279097,
+      "branch_mpki": 0.32593370694648544,
+      "l1i_misses": 0,
+      "l1i_mpki": 0.0,
+      "l1i_replacements": 0,
+      "l1d_misses": 30,
+      "l1d_mpki": 0.055874349762254645,
+      "l1d_replacements": 30,
+      "l2_misses": 0,
+      "l2_mpki": 0.0,
+      "l2_replacements": 1,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.icache.overallMisses::total",
+        "system.l2.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 762,
+      "l1i_attribution_coverage_whole_run": 0.9689375416759279,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 2,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 2,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 497,
+        "1": 497,
+        "2": 498,
+        "3": 498
+      },
+      "effects_with_pre_roi_fetch_origin": [
+        {
+          "cache": "system.l2",
+          "event": "lower_transaction",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "valid_eviction",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "invalid_allocation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "G": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/G",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 272015,
+      "cycles": 79329,
+      "ipc": 3.42894779966973,
+      "branch_mispredictions": 245,
+      "committed_branches": 3038,
+      "host_wall_seconds": 10.429157585999747,
+      "trace_bytes": 227037529,
+      "trace_gzip_bytes": 24717736,
+      "branch_mpki": 0.9006856239545613,
+      "l1i_misses": 0,
+      "l1i_mpki": 0.0,
+      "l1i_replacements": 0,
+      "l1d_misses": 30,
+      "l1d_mpki": 0.11028803558627281,
+      "l1d_replacements": 30,
+      "l2_misses": 0,
+      "l2_mpki": 0.0,
+      "l2_replacements": 1,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.icache.overallMisses::total",
+        "system.l2.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 765,
+      "l1i_attribution_coverage_whole_run": 0.9595408798680535,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 2,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 2,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 497,
+        "1": 497,
+        "2": 498,
+        "3": 498
+      },
+      "effects_with_pre_roi_fetch_origin": [
+        {
+          "cache": "system.l2",
+          "event": "lower_transaction",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "valid_eviction",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "invalid_allocation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "H": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed/H",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 544983,
+      "cycles": 152665,
+      "ipc": 3.5697966135001473,
+      "branch_mispredictions": 175,
+      "committed_branches": 3646,
+      "host_wall_seconds": 10.838576228999955,
+      "trace_bytes": 234144815,
+      "trace_gzip_bytes": 25550787,
+      "branch_mpki": 0.3211109337355477,
+      "l1i_misses": 0,
+      "l1i_mpki": 0.0,
+      "l1i_replacements": 0,
+      "l1d_misses": 30,
+      "l1d_mpki": 0.055047588640379605,
+      "l1d_replacements": 30,
+      "l2_misses": 0,
+      "l2_mpki": 0.0,
+      "l2_replacements": 1,
+      "zero_suppressed_registered_count_keys": [
+        "system.cpu.icache.overallMisses::total",
+        "system.l2.overallMisses::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 765,
+      "l1i_attribution_coverage_whole_run": 0.9695133446446366,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 2,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 27,
+      "unresolved_branches_start": 2,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 497,
+        "1": 497,
+        "2": 498,
+        "3": 498
+      },
+      "effects_with_pre_roi_fetch_origin": [
+        {
+          "cache": "system.l2",
+          "event": "lower_transaction",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.l2",
+          "event": "valid_eviction",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "fill",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "metadata_reset",
+          "count": 1
+        },
+        {
+          "cache": "system.cpu.icache",
+          "event": "invalid_allocation",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "G_v2": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed_v2/G",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 66583,
+      "cycles": 2026282,
+      "ipc": 0.03285969080315573,
+      "branch_mispredictions": 513,
+      "committed_branches": 9732,
+      "host_wall_seconds": 16.04587476800043,
+      "trace_bytes": 333147131,
+      "trace_gzip_bytes": 38165277,
+      "branch_mpki": 7.704669360046859,
+      "l1i_misses": 3,
+      "l1i_mpki": 0.04505654596518631,
+      "l1i_replacements": 2,
+      "l1d_misses": 8953,
+      "l1d_mpki": 134.463752008771,
+      "l1d_replacements": 8449,
+      "l2_misses": 8453,
+      "l2_mpki": 126.95432768123996,
+      "l2_replacements": 8451,
+      "zero_suppressed_registered_count_keys": [
+        "system.l2.overallHits::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 638,
+      "l1i_attribution_coverage_whole_run": 0.9841300876592693,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 1,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 26,
+      "unresolved_branches_start": 1,
+      "unresolved_branches_end": 1,
+      "resident_l1i_lines_by_marker": {
+        "0": 462,
+        "1": 462,
+        "2": 462,
+        "3": 462
+      },
+      "effects_with_pre_roi_fetch_origin": []
+    }
+  },
+  "H_v2": {
+    "native_output_equal": true,
+    "stats_dumps": 3,
+    "metrics": {
+      "name": "directed_v2/H",
+      "variant": "enabled",
+      "measurement": "ROI",
+      "retired_instructions": 109847,
+      "cycles": 2071264,
+      "ipc": 0.05303379965084123,
+      "branch_mispredictions": 507,
+      "committed_branches": 11524,
+      "host_wall_seconds": 16.04375858899948,
+      "trace_bytes": 336176315,
+      "trace_gzip_bytes": 38602794,
+      "branch_mpki": 4.615510664833814,
+      "l1i_misses": 1,
+      "l1i_mpki": 0.009103571331033164,
+      "l1i_replacements": 0,
+      "l1d_misses": 8572,
+      "l1d_mpki": 78.03581344961628,
+      "l1d_replacements": 8449,
+      "l2_misses": 8450,
+      "l2_mpki": 76.92517774723024,
+      "l2_replacements": 8449,
+      "zero_suppressed_registered_count_keys": [
+        "system.l2.overallHits::total"
+      ],
+      "whole_run_distinct_committed_64B_lines": 641,
+      "l1i_attribution_coverage_whole_run": 0.9847107004095348,
+      "max_unresolved_branches_whole_run": 26
+    },
+    "roi_boundaries": {
+      "outstanding_fetches_start": 1,
+      "outstanding_fetches_end": 1,
+      "outstanding_fetch_definition": "Observed L1I entry before boundary without completion yet; not all virtual-request creations",
+      "unentered_creations_without_completion": 26,
+      "unresolved_branches_start": 1,
+      "unresolved_branches_end": 0,
+      "resident_l1i_lines_by_marker": {
+        "0": 463,
+        "1": 463,
+        "2": 463,
+        "3": 463
+      },
+      "effects_with_pre_roi_fetch_origin": []
+    }
+  }
+}

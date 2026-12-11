@@ -1,0 +1,6 @@
+{
+  "path": "/home/USER/cache_predictor_isolation/simulator/gem5-stage2b/build/X86/gem5.stage2b1.opt",
+  "sha256": "344507cfe3041476fa4de8fe7664766726d8ce4c781dc7b2c5c3c2a13aa4fedb",
+  "source_commit": "c910cba1621f405473e23e426f9eee606ee28068",
+  "original_observer_metadata": "patches/stage2b/ownership_source.json"
+}

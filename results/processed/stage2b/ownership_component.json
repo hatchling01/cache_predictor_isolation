@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "host_seconds": 0.8601446050000021,
+  "scope": "production C++ observer header against ThreadContext test doubles",
+  "script": "tests/stage2b/test_ownership_observer.py",
+  "compiler": "g++ -std=c++17 -Wall -Wextra -Werror -I<generated test-double directory> -I<project>/patches/stage2b <temporary>/test.cc -o <temporary>/test",
+  "invocation": "wsl -d Ubuntu-24.04 --exec python3 /mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/tests/stage2b/test_ownership_observer.py",
+  "cases": ["unknown before registration", "no retroactive relabeling", "two CR3 bindings", "original owner through spec_update/resolve/recover/squash/commit", "kernel classification", "PC/CPL ambiguity", "conflicting registration rejected", "identity retained across switching", "pending lifecycle closes"],
+  "limitations": "Does not validate gem5 privilege behavior; peak memory was not measured for this component invocation."
+}

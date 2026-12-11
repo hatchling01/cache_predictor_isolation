@@ -1,0 +1,11 @@
+--- a/network/patricia/patricia_test.c
++++ b/network/patricia/patricia_test.c
+@@ -43,7 +43,7 @@
+ #include <sys/types.h>
+ #include <sys/wait.h>
+ 
+-#include <rpc/rpc.h>
++/* Removed unused obsolete RPC header; no RPC API is called. */
+ #include <netinet/in.h>
+ #include <arpa/inet.h>
+ 

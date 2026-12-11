@@ -1,0 +1,17 @@
+# Event accounting and independent checks
+
+`analyze_trace.py` checks a complete gzip trace against the separately written aggregate counters. Every event ID must be consecutive; request IDs must be unique; clone parents must already exist; all referenced IDs must have creation records. Each issued fetch has one final consumer record. Retired + discarded + pending consumer associations must equal fetched associations, and their sums must equal observer tracking counters. A branch cannot be both committed and discarded. Repeated execution-resolution records fail the checker for investigation.
+
+Native command hit/miss and valid-victim replacement counters are compared with observer counters per cache. Accesses are hits + misses only for the same compatible population. Tag hits, protocol requests, metadata updates, fills and physical memory transactions are distinct populations. L1I demand reads are the primary exact reconciliation population; secondary paths are reported with their native counter definitions.
+
+In this release, `overallHits/overallMisses` sum six demand command classes plus three prefetch classes (`BaseCache::CacheStats::regStats`, SUM_DEMAND/SUM_NON_DEMAND). They exclude, for example, writeback and LockedRMW command counts. The observer at incHitCount/incMissCount sees all commands. Its compatible native comparator is the sum of actual per-command `.hits::total`/`.misses::total` entries, while conventional MPKI continues to use native `overallMisses::total`. This distinction is material for L1D/L2 and is not corrected by subtracting guessed values.
+
+An MSHR merge adds a participant to an existing block transaction. It is not an extra fill. The offline model groups cache + block + allocation lifetime and preserves the participant set through response/fill. Outstanding groups at the end are reported, not adjusted away. Mixed groups are explicit. Deferred/maintenance transactions outside validated L1I behavior require stronger target-lifetime tracking before claiming universal attribution.
+
+Categories are exhaustive and mutually exclusive by `model.classify`, with unknown always available. Event/category tables preserve raw counts, denominators and fractions. Precision coverage excludes mixed and unknown; aggregate-only runs do not claim per-request coverage.
+
+The independent timestamp-LRU checker verifies actual victims and metadata against its own state and tie rules. Synthetic tests exercise invalid ways, equal timestamps, updates, invalidations, wrong victims, nested bad ancestry, mixed useful bytes and missing terminal outcomes. Synthetic fixture values are not measured evidence.
+
+ROI dumps can omit a registered cache count when it is exactly zero: `overallHits/overallMisses/overallAccesses` are additive count formulas explicitly marked `nozero` in this release. The summary derives zero only for those known formulas after confirming the same key was registered in another dump of the same run. The native per-command sum and marker-bounded observer counts independently check the result. Every such derivation is listed in `zero_suppressed_registered_count_keys`; an arbitrary absent statistic remains an error or unavailable, never an assumed zero.
+
+Architectural-equivalence comparison excludes host-dependent statistics but compares the entire remaining compatible raw statistic dictionary, not only IPC. Enabled observer counters are compared separately to native gem5 counters. Host runtime and storage overhead are reported independently.

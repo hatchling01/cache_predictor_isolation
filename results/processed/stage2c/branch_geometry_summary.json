@@ -1,0 +1,86 @@
+{
+  "A": {
+    "instruction_footprint_bytes": 100,
+    "conditional_branches": 8,
+    "exact_same_pcs_across_domains": true,
+    "local_full": {
+      "unique_indices": 8,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "local_half": {
+      "unique_indices": 8,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "BTB_tid0": {
+      "unique_indices": 8,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "interpretation": "Both domains have exact cross-domain local-history/BTB index collisions. Global and choice indices depend on online history, not PC. D also has strong within-domain BTB/local-history aliasing; effects cannot be attributed to instruction footprint alone."
+  },
+  "B": {
+    "instruction_footprint_bytes": 108,
+    "conditional_branches": 8,
+    "exact_same_pcs_across_domains": true,
+    "local_full": {
+      "unique_indices": 8,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "local_half": {
+      "unique_indices": 8,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "BTB_tid0": {
+      "unique_indices": 8,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "interpretation": "Both domains have exact cross-domain local-history/BTB index collisions. Global and choice indices depend on online history, not PC. D also has strong within-domain BTB/local-history aliasing; effects cannot be attributed to instruction footprint alone."
+  },
+  "C": {
+    "instruction_footprint_bytes": 1813,
+    "conditional_branches": 32,
+    "exact_same_pcs_across_domains": true,
+    "local_full": {
+      "unique_indices": 32,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "local_half": {
+      "unique_indices": 32,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "BTB_tid0": {
+      "unique_indices": 32,
+      "maximum_branches_per_index": 1,
+      "collision_pairs": 0
+    },
+    "interpretation": "Both domains have exact cross-domain local-history/BTB index collisions. Global and choice indices depend on online history, not PC. D also has strong within-domain BTB/local-history aliasing; effects cannot be attributed to instruction footprint alone."
+  },
+  "D": {
+    "instruction_footprint_bytes": 65540,
+    "conditional_branches": 1024,
+    "exact_same_pcs_across_domains": true,
+    "local_full": {
+      "unique_indices": 32,
+      "maximum_branches_per_index": 32,
+      "collision_pairs": 15872
+    },
+    "local_half": {
+      "unique_indices": 16,
+      "maximum_branches_per_index": 64,
+      "collision_pairs": 32256
+    },
+    "BTB_tid0": {
+      "unique_indices": 64,
+      "maximum_branches_per_index": 16,
+      "collision_pairs": 7680
+    },
+    "interpretation": "Both domains have exact cross-domain local-history/BTB index collisions. Global and choice indices depend on online history, not PC. D also has strong within-domain BTB/local-history aliasing; effects cannot be attributed to instruction footprint alone."
+  }
+}

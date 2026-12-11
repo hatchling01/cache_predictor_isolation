@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "run_output_hashes_checked": 65,
+  "source_patch_matches_committed_source": true,
+  "functional_header_matches_snapshot": true,
+  "source_and_preserved_observer_binary_checks": "passed during consolidation",
+  "python_syntax": true,
+  "shell_syntax": true
+}

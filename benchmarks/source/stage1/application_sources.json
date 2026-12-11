@@ -1,0 +1,90 @@
+[
+  {
+    "name": "qsort",
+    "suite": "MiBench",
+    "repository": "https://github.com/embecosm/mibench",
+    "revision": "0f3cbcf6b3d589a2b0753cfb9289ddf40b6b9ed8",
+    "compile_command": [
+      "gcc",
+      "-O2",
+      "-static",
+      "-march=x86-64",
+      "-fno-pie",
+      "-no-pie",
+      "-fcommon",
+      "-I/home/USER/cache_predictor_isolation/benchmarks/mibench-git/automotive/qsort",
+      "/home/USER/cache_predictor_isolation/benchmarks/mibench-git/automotive/qsort/qsort_small.c",
+      "-lm",
+      "-o",
+      "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/benchmarks/binaries/stage1/qsort"
+    ],
+    "arguments": [
+      "/home/USER/cache_predictor_isolation/benchmarks/mibench-git/automotive/qsort/input_small.dat"
+    ],
+    "binary": "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/benchmarks/binaries/stage1/qsort",
+    "binary_sha256": "8ab48c55259a79d95c5e81cc1d98bc44ea8eb0adbb3f03796df996672dc3d7c5",
+    "input_sha256": "1de1c6a5dc220baacba72c915ca9931400bb30c77e2451e0613df8fb2fcee50a",
+    "native_stdout_sha256": "9fda40184a517cd9bdd3748a61c30ea1a6b3fbfa36942422d540de05ae0b69b5",
+    "native_exit": 0,
+    "stdout_bytes": 53463
+  },
+  {
+    "name": "dijkstra",
+    "suite": "MiBench",
+    "repository": "https://github.com/embecosm/mibench",
+    "revision": "0f3cbcf6b3d589a2b0753cfb9289ddf40b6b9ed8",
+    "compile_command": [
+      "gcc",
+      "-O2",
+      "-static",
+      "-march=x86-64",
+      "-fno-pie",
+      "-no-pie",
+      "-fcommon",
+      "-I/home/USER/cache_predictor_isolation/benchmarks/mibench-git/network/dijkstra",
+      "/home/USER/cache_predictor_isolation/benchmarks/mibench-git/network/dijkstra/dijkstra_small.c",
+      "-lm",
+      "-o",
+      "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/benchmarks/binaries/stage1/dijkstra"
+    ],
+    "arguments": [
+      "/home/USER/cache_predictor_isolation/benchmarks/mibench-git/network/dijkstra/input.dat"
+    ],
+    "binary": "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/benchmarks/binaries/stage1/dijkstra",
+    "binary_sha256": "4b7436e65fc33f3418d2634bb8e13576e3f1c8b78b97469c40cc3355ca86e83d",
+    "input_sha256": "2a88640108ad1917fec66a51ec5bef564d9c8f14ae23137fe67bf042142841de",
+    "native_stdout_sha256": "a951e07e70e04b3100dd6684c2c8a1074959a86de89b747c3ba2041b970938c9",
+    "native_exit": 0,
+    "stdout_bytes": 1342
+  },
+  {
+    "name": "patricia",
+    "suite": "MiBench",
+    "repository": "https://github.com/embecosm/mibench",
+    "revision": "0f3cbcf6b3d589a2b0753cfb9289ddf40b6b9ed8",
+    "compile_command": [
+      "gcc",
+      "-O2",
+      "-static",
+      "-march=x86-64",
+      "-fno-pie",
+      "-no-pie",
+      "-fcommon",
+      "-I/home/USER/cache_predictor_isolation/benchmarks/mibench-git/network/patricia",
+      "/home/USER/cache_predictor_isolation/benchmarks/mibench-git/network/patricia/patricia.c",
+      "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/benchmarks/source/stage1/portable/patricia_test.c",
+      "-lm",
+      "-o",
+      "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/benchmarks/binaries/stage1/patricia"
+    ],
+    "arguments": [
+      "/home/USER/cache_predictor_isolation/benchmarks/mibench-git/network/patricia/small.udp"
+    ],
+    "binary": "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/benchmarks/binaries/stage1/patricia",
+    "binary_sha256": "ff0d2e203b608877f9c467bf47cfb38d0ee8eaec468e2edced1191991c5e5188",
+    "input_sha256": "ed0c6a4791b07cad17bdff92893467c1b07f4d33014c3db6989a830408e37681",
+    "native_stdout_sha256": "7bb022867b25d6757e3d27feeec3282701599b6084759fcbb13c6dadb71c2a43",
+    "native_exit": 1,
+    "stdout_bytes": 289862
+  }
+]

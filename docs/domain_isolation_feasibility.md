@@ -1,0 +1,20 @@
+# Execution-domain methodology recommendation
+
+Stage 1 implements no predictor isolation or domain transitions. The recommended primary methodology for subsequent OS-domain research is **full-system X86 Linux with actual scheduler context switches**. Explicit modeled transitions may be useful as a separately labeled controlled mechanism study, but must not be presented as Linux switching.
+
+| Question | A: Full-system Linux | B: Explicit modeled transitions |
+|---|---|---|
+| Domain identity | Define process/address-space/security-domain semantics explicitly; capture kernel task identity and address-space registers (e.g. CR3/PCID), not merely ThreadID. Kernel/user transitions require a separate policy. | Add an explicit validated domain ID and transition operation. Thread/context ID alone is insufficient; define its relationship to mappings and privileges. |
+| Detection | Kernel scheduling/trace hooks or validated architectural context-write observation; CR3 writes alone can miss same-address-space task switches and include non-switch writes. | A specified marker/SimObject transition with ordering rules; validate exactly when old work stops and new work starts. |
+| Outstanding state | Specify whether predictions are drained, squashed or retained; track requests that complete after the switch. Capture interrupt/trap and scheduler activity. | Specify drain/squash semantics without silently flushing shared caches; charge any modeled serialization/cleanup cost. |
+| Predictor ownership | Define tables, history, BTB, RAS and indirect ownership independently. Existing per-thread global history does not partition shared table state by process. | Same ownership questions; do not assume CPU take-over transfers tables or implements an isolation instruction. |
+| Shared caches | Preserve cache contents across scheduling; map virtual/physical identity and cache indexing explicitly. | Preserve actual shared cache objects and define address-space changes/physical mappings, rather than replacing the entire simulator state. |
+| Overhead | Measure marked switch intervals including actual kernel instructions, misses and interrupts; separate mandatory OS work from an isolation mechanism's increment. | Measure specified modeled operations only; it is not OS switch overhead and needs sensitivity analysis. |
+| Scheduler represented? | Yes, when a guest kernel actually executes. | No, unless explicitly implemented and validated separately. |
+| Cost/complexity | Kernel/disk preparation, boot/checkpoints, guest tooling and much higher simulation cost. | Lower setup cost and more control, but validity depends on explicit transition semantics and careful validation. |
+
+Relevant interfaces: `src/cpu/thread_context.hh` (`contextId/threadId/activate/suspend/takeOverFrom`), `src/cpu/o3/cpu.cc` lifecycle methods, `src/cpu/o3/bac.hh/.cc`, BPU history lifecycle in `src/cpu/pred/bpred_unit.*`, X86 control-register/MMU implementations under `src/arch/x86`, `src/sim/System.py` and `src/python/gem5/components/boards/x86_board.py`. CPU-model switching resets pipeline stages and is not evidence of process-domain predictor ownership transfer. SE syscall handlers do not execute the Linux scheduler.
+
+Before later isolation experiments, validate switch detection against a known guest task schedule, establish mapping identity, specify crossing-request accounting and reproduce a no-isolation context-switch baseline. No full-system disk image was downloaded or booted in Stage 1 merely to imply that this validation has occurred.
+
+Release-specific address-space hook: `src/arch/x86/isa.cc`, `ISA::setMiscReg`, case `misc_reg::Cr3` calls `X86ISA::MMU::flushNonGlobal`. The implementation in `src/arch/x86/mmu.hh` flushes non-global entries in both instruction and data TLBs. This is a TLB action, not a predictor-domain partition or a complete Linux task-switch detector. PCID/no-flush behavior and guest CPUID capabilities must be validated before choosing an address-space identity model; hardware semantics are not inferred merely from a CR3 value.

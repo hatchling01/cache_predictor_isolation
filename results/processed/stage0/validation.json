@@ -1,0 +1,60 @@
+{
+  "runs": {
+    "A_hello": {
+      "output": "STAGE0_HELLO_OK",
+      "normal_exit": true,
+      "stat_count": 1066
+    },
+    "B_hello_o3": {
+      "output": "STAGE0_HELLO_OK",
+      "normal_exit": true,
+      "stat_count": 1708
+    },
+    "C_branch": {
+      "output": "STAGE0_BRANCH sum=1750240",
+      "normal_exit": true,
+      "stat_count": 1706
+    },
+    "D_cache_8KiB": {
+      "output": "STAGE0_CACHE bytes=8192 sum=16646144",
+      "normal_exit": true,
+      "stat_count": 1710
+    },
+    "D_cache_128KiB": {
+      "output": "STAGE0_CACHE bytes=131072 sum=268304384",
+      "normal_exit": true,
+      "stat_count": 1710
+    },
+    "D_cache_2MiB": {
+      "output": "STAGE0_CACHE bytes=2097152 sum=4294836224",
+      "normal_exit": true,
+      "stat_count": 1747
+    },
+    "E_branch_1": {
+      "output": "STAGE0_BRANCH sum=1750240",
+      "normal_exit": true,
+      "stat_count": 1706
+    },
+    "E_branch_2": {
+      "output": "STAGE0_BRANCH sum=1750240",
+      "normal_exit": true,
+      "stat_count": 1706
+    },
+    "E_branch_3": {
+      "output": "STAGE0_BRANCH sum=1750240",
+      "normal_exit": true,
+      "stat_count": 1706
+    }
+  },
+  "reproducibility": {
+    "runs": 3,
+    "compared_counters": 1700,
+    "identical": true,
+    "differences": {},
+    "excluded_prefixes": [
+      "host",
+      "simFreq"
+    ],
+    "host_runtime_compared_as_architecture": false
+  }
+}

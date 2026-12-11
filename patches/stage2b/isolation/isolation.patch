@@ -1,0 +1,541 @@
+diff --git a/src/base/ownership_observer.hh b/src/base/ownership_observer.hh
+index e6c1843..1a68d5e 100644
+--- a/src/base/ownership_observer.hh
++++ b/src/base/ownership_observer.hh
+@@ -5,6 +5,7 @@
+ #include <fstream>
+ #include <map>
+ #include <string>
++#include <vector>
+ #include <stdexcept>
+ #include "arch/x86/isa.hh"
+ #include "arch/x86/regs/misc.hh"
+@@ -16,7 +17,10 @@ namespace gem5 { namespace ownership {
+ struct Owner { uint64_t domain=0, user=0, cr3=0; };
+ class Observer {
+   public:
+-    bool enabled=false;
++    bool enabled=false, detailed=false;
++    std::string prefix;
++    struct Registration { uint64_t domain,cr3,round,tick,user; };
++    std::vector<Registration> registrations;
+     std::ofstream trace;
+     std::map<uint64_t,uint64_t> registered;
+     std::map<std::pair<uint64_t,uint64_t>,Owner> pending;
+@@ -26,8 +30,11 @@ class Observer {
+     bool haveLast=false;
+     Observer() {
+         const char *p=std::getenv("OWNERSHIP_PREFIX");
+-        if (!p) return;
+-        enabled=true; trace.open(std::string(p)+".tsv");
++        const char *a=std::getenv("OWNERSHIP_SUMMARY");
++        if (!p && !a) return;
++        enabled=true; detailed=p; prefix=p?p:a;
++        if (!detailed) return;
++        trace.open(prefix+".tsv");
+         if (!trace) throw std::runtime_error("ownership trace open failed");
+         trace << "event\ttick\ttid\tseq\tpc\tdomain\tuser\tcr3\tcurrent_domain\tcurrent_user\tcurrent_cr3\n";
+     }
+@@ -42,13 +49,14 @@ class Observer {
+     void row(const char *event,uint64_t tid,uint64_t sn,uint64_t pc,
+              const Owner &o,const Owner &now) {
+         ++counts[std::string(event)+"/"+std::to_string(o.domain)];
++        if (!detailed) return;
+         trace << event << '\t' << curTick() << '\t' << tid << '\t' << sn
+               << '\t' << pc << '\t' << o.domain << '\t' << o.user << '\t'
+               << o.cr3 << '\t' << now.domain << '\t' << now.user << '\t'
+               << now.cr3 << '\n';
+     }
+-    void predict(uint64_t sn,uint64_t tid,uint64_t pc,ThreadContext *tc) {
+-        if (!enabled) return;
++    Owner predict(uint64_t sn,uint64_t tid,uint64_t pc,ThreadContext *tc) {
++        if (context && context!=tc) throw std::runtime_error("ownership supports one CPU/thread context only");
+         context=tc; Owner o=current(tc);
+         // In this pinned low-user/high-kernel mapping, disagreement signals
+         // ambiguity. Never turn a predicted high PC into a kernel owner.
+@@ -61,9 +69,9 @@ class Observer {
+         if (!pending.emplace(std::make_pair(tid,sn),o).second)
+             throw std::runtime_error("duplicate ownership prediction");
+         row("predict",tid,sn,pc,o,o);
++        return o;
+     }
+     void event(const char *name,uint64_t sn,uint64_t tid,uint64_t pc,bool terminal=false) {
+-        if (!enabled) return;
+         auto i=pending.find({tid,sn});
+         if (i==pending.end()) { ++counts[std::string("missing/")+name]; return; }
+         Owner now=context?current(context):Owner{};
+@@ -73,7 +81,7 @@ class Observer {
+         if (terminal) pending.erase(i);
+     }
+     void registration(ThreadContext *tc,uint64_t workid,uint64_t round) {
+-        if (!enabled || (workid!=100 && workid!=101)) return;
++        if (workid!=100 && workid!=101) return;
+         Owner o=current(tc); uint64_t d=workid-99;
+         if (!o.user || (registered.count(o.cr3) && registered[o.cr3]!=d)) {
+             ++counts["registration_conflict"]; row("registration_rejected",0,round,workid,o,o); return;
+@@ -85,14 +93,23 @@ class Observer {
+             }
+         registered[o.cr3]=d; o.domain=d;
+         row("register",0,round,workid,o,o);
++        registrations.push_back({d,o.cr3,round,curTick(),o.user});
+     }
+     ~Observer() {
+         if (!enabled) return;
+-        const char *p=std::getenv("OWNERSHIP_PREFIX");
+-        std::ofstream out(std::string(p)+".counts.json");
++        std::ofstream out(prefix+".counts.json");
+         out << "{\n\"pending_at_shutdown\":" << pending.size();
+         for (const auto &c:counts) out << ",\n\"" << c.first << "\":" << c.second;
+-        out << "\n}\n";
++        out << ",\n\"registrations\":[";
++        bool first=true;
++        for (const auto &r:registrations) {
++            if (!first) out << ',';
++            first=false;
++            out << "{\"domain\":" << r.domain << ",\"cr3\":" << r.cr3
++                << ",\"round\":" << r.round << ",\"tick\":" << r.tick
++                << ",\"user\":" << r.user << '}';
++        }
++        out << "]\n}\n";
+     }
+ };
+ inline Observer &observer() { static Observer o; return o; }
+diff --git a/src/cpu/o3/bac.cc b/src/cpu/o3/bac.cc
+index ebde71f..fb23956 100644
+--- a/src/cpu/o3/bac.cc
++++ b/src/cpu/o3/bac.cc
+@@ -960,7 +960,7 @@ BAC::updatePC(const DynInstPtr &inst, PCStateBase &fetch_pc,
+             // here.
+             //
+             // Latency is ignored in coupled mode
+-            ownership::observer().predict(inst->seqNum, tid, fetch_pc.instAddr(), cpu->tcBase(tid));
++            bpu->setPredictionOwner(ownership::observer().predict(inst->seqNum, tid, fetch_pc.instAddr(), cpu->tcBase(tid)));
+             Prediction pred =
+                 bpu->predict(inst->staticInst, inst->seqNum, fetch_pc, tid);
+             predict_taken = pred.taken;
+diff --git a/src/cpu/pred/BranchPredictor.py b/src/cpu/pred/BranchPredictor.py
+index 4ab5445..660e8e2 100644
+--- a/src/cpu/pred/BranchPredictor.py
++++ b/src/cpu/pred/BranchPredictor.py
+@@ -330,6 +330,7 @@ class TournamentBP(ConditionalPredictor):
+     type = "TournamentBP"
+     cxx_class = "gem5::branch_prediction::TournamentBP"
+     cxx_header = "cpu/pred/tournament.hh"
++    isolationMode = Param.String("P0", "P0/P0M/P1/P2/P3 conditional-direction policy")
+ 
+     localPredictorSize = Param.Unsigned(2048, "Size of local predictor")
+     localCtrBits = Param.Unsigned(2, "Bits per counter")
+diff --git a/src/cpu/pred/bpred_unit.cc b/src/cpu/pred/bpred_unit.cc
+index c55d941..efe63f9 100644
+--- a/src/cpu/pred/bpred_unit.cc
++++ b/src/cpu/pred/bpred_unit.cc
+@@ -139,7 +139,11 @@ BPredUnit::predict(const StaticInstPtr &inst, const InstSeqNum &seqNum,
+     // if prediction was wrong.
+ 
+     BranchType brType = getBranchType(inst);
+-    hist = new PredictorHistory(tid, seqNum, pc.instAddr(), inst);
++    if (cPred->requiresDomainOwnership() && !ownerReady)
++        throw std::runtime_error("isolation requires validated coupled frontend ownership");
++    hist = new PredictorHistory(tid, seqNum, pc.instAddr(), inst, nextOwner);
++    cPred->setDomain(hist->owner.domain);
++    ownerReady=false;
+ 
+     stats.lookups[tid][brType]++;
+     ppBranches->notify(1);
+diff --git a/src/cpu/pred/bpred_unit.hh b/src/cpu/pred/bpred_unit.hh
+index f3acd12..369cb92 100644
+--- a/src/cpu/pred/bpred_unit.hh
++++ b/src/cpu/pred/bpred_unit.hh
+@@ -41,6 +41,7 @@
+ 
+ #ifndef __CPU_PRED_BPRED_UNIT_HH__
+ #define __CPU_PRED_BPRED_UNIT_HH__
++#include "base/ownership_observer.hh"
+ 
+ #include <deque>
+ 
+@@ -186,6 +187,9 @@ class BPredUnit : public SimObject
+     }
+ 
+     void dump();
++    ownership::Owner nextOwner;
++    bool ownerReady=false;
++    void setPredictionOwner(const ownership::Owner &o) { nextOwner=o; ownerReady=true; }
+ 
+     /** Branch Predictor Unit (BPU) history object `PredictorHistory`
+      * This class holds all information needed to manage the speculative
+@@ -263,8 +267,8 @@ class BPredUnit : public SimObject
+          * information needed to update the predictor, BTB, and RAS.
+          */
+         PredictorHistory(ThreadID _tid, InstSeqNum sn, Addr _pc,
+-                         const StaticInstPtr &inst)
+-            : seqNum(sn),
++                         const StaticInstPtr &inst, ownership::Owner o={})
++            : seqNum(sn), owner(o),
+               tid(_tid),
+               pc(_pc),
+               inst(inst),
+@@ -303,6 +307,7 @@ class BPredUnit : public SimObject
+ 
+         /** The sequence number for the predictor history entry. */
+         InstSeqNum seqNum;
++        const ownership::Owner owner;
+ 
+         /** The thread id. */
+         const ThreadID tid;
+diff --git a/src/cpu/pred/conditional.hh b/src/cpu/pred/conditional.hh
+index 2cb8dfe..cf99c4c 100644
+--- a/src/cpu/pred/conditional.hh
++++ b/src/cpu/pred/conditional.hh
+@@ -80,6 +80,9 @@ class ConditionalPredictor : public ClockedObject
+      * has the branch predictor state associated with the lookup.
+      * @return Whether the branch is taken or not taken.
+      */
++    virtual void setDomain(unsigned) {}
++    virtual bool requiresDomainOwnership() const { return false; }
++
+     virtual Prediction lookup(ThreadID tid, Addr pc, void *&bp_history) = 0;
+ 
+     /**
+diff --git a/src/cpu/pred/isolation_core.hh b/src/cpu/pred/isolation_core.hh
+new file mode 100644
+index 0000000..1429435
+--- /dev/null
++++ b/src/cpu/pred/isolation_core.hh
+@@ -0,0 +1,171 @@
++// Production conditional-direction banking logic; no gem5 events or caches.
++#ifndef GEM5_ISOLATION_CORE_HH
++#define GEM5_ISOLATION_CORE_HH
++#include <algorithm>
++#include <array>
++#include <cassert>
++#include <cstdint>
++#include <cstdlib>
++#include <fstream>
++#include <limits>
++#include <map>
++#include <stdexcept>
++#include <string>
++#include <vector>
++namespace gem5 { namespace isolation {
++struct Bank {
++    unsigned nl, nh, ng, nc;
++    std::vector<uint8_t> local, global, choice;
++    std::vector<uint32_t> history;
++    uint32_t ghr=0;
++    uint64_t generation=0;
++    uint64_t writes=0; // Audit bookkeeping, not modeled predictor storage.
++    Bank(unsigned l=2048,unsigned h=2048,unsigned g=8192,unsigned c=8192)
++      : nl(l),nh(h),ng(g),nc(c),local(l),global(g),choice(c),history(h) {}
++    uint32_t mask() const { return std::max(ng,nc)-1; }
++    void reset() {
++        if (generation==std::numeric_limits<uint64_t>::max())
++            throw std::runtime_error("isolation generation exhausted");
++        ++generation;
++        std::fill(local.begin(),local.end(),0); std::fill(global.begin(),global.end(),0);
++        std::fill(choice.begin(),choice.end(),0); std::fill(history.begin(),history.end(),0); ghr=0;
++    }
++    uint64_t hash() const { // Logical history bits, not unused host upper bits.
++        uint64_t h=1469598103934665603ULL;
++        auto add=[&](uint64_t v) { h^=v; h*=1099511628211ULL; };
++        for(auto v:local)add(v);
++        for(auto v:history)add(v&(nl-1));
++        for(auto v:global)add(v);
++        for(auto v:choice)add(v);
++        add(ghr); return h;
++    }
++    uint64_t bits() const {
++        unsigned lb=0,gb=0; for(unsigned x=nl;x>1;x>>=1)++lb;
++        for(unsigned x=std::max(ng,nc);x>1;x>>=1)++gb;
++        return 2ULL*(nl+ng+nc)+uint64_t(nh)*lb+gb;
++    }
++};
++struct History {
++    const unsigned owner, bank;
++    const uint64_t generation;
++    const uint32_t gh, index, lh;
++    const bool lp, gp, uncond;
++    bool speculated=false;
++    History(unsigned o,unsigned b,const Bank &s,uint64_t pc,bool u)
++      : owner(o),bank(b),generation(s.generation),gh(s.ghr),
++        index(u?~0U:unsigned(pc&(s.nh-1))),
++        lh(u?~0U:s.history[index]&(s.nl-1)),
++        lp(u||s.local[lh]>1),gp(u||s.global[gh&(s.ng-1)]>1),uncond(u) {}
++};
++class Core {
++  public:
++    const std::string mode;
++    std::vector<Bank> banks;
++    unsigned lastProtected=0;
++    uint64_t live=0;
++    unsigned lastSelection=0;
++    std::map<unsigned,std::pair<uint64_t,uint64_t>> suspended;
++    std::map<std::string,uint64_t> counts;
++    explicit Core(const std::string &m):mode(m) {
++        if (m=="P0") banks.emplace_back();
++        else if(m=="P0M"||m=="P1") { for(int i=0;i<3;++i)banks.emplace_back(); }
++        else if(m=="P2"||m=="P3") {
++            for(int i=0;i<2;++i) {
++                if(m=="P2")banks.emplace_back(1024,1024,4096,4096); else banks.emplace_back();
++            }
++            banks.emplace_back();banks.emplace_back();
++        } else throw std::runtime_error("unsupported isolation mode");
++    }
++    unsigned bankFor(unsigned d) const {
++        if(d>3)throw std::runtime_error("invalid ownership domain");
++        if(mode=="P0")return 0;
++        if(mode=="P0M"||mode=="P1")return d==3?1:(d==0?2:0);
++        return d==1?0:(d==2?1:(d==3?2:3));
++    }
++    void count(const char *phase,unsigned owner,unsigned bank) {
++        if(bank!=bankFor(owner))throw std::runtime_error("bank routing violation");
++        ++counts[std::string(phase)+"/d"+std::to_string(owner)+"/b"+std::to_string(bank)];
++    }
++    void legacy(const char *phase,unsigned owner) { count(phase,owner,0); }
++    History *create(unsigned owner,uint64_t pc,bool uncond) {
++        unsigned b=bankFor(owner);
++        if((mode=="P2"||mode=="P3")&&(owner==1||owner==2)&&owner!=lastSelection) {
++            if(lastSelection) {
++                auto old=bankFor(lastSelection);
++                suspended[old]={banks[old].writes,banks[old].hash()};
++            }
++            auto i=suspended.find(b);
++            if(i!=suspended.end()) {
++                if(i->second.first==banks[b].writes) {
++                    if(i->second.second!=banks[b].hash())throw std::runtime_error("private state lost on reentry");
++                    ++counts["retention/unchanged_reentry"];
++                } else ++counts["retention/original_owner_updates_while_suspended"];
++            }
++            lastSelection=owner;
++        }
++        if(mode=="P1"&&(owner==1||owner==2)&&owner!=lastProtected) {
++            if(lastProtected) {
++                banks[0].reset();++counts["resets"];
++                counts["reset_bits"]+=banks[0].bits();
++            } else ++counts["initial_activation"];
++            lastProtected=owner;
++        }
++        count("predict",owner,b);++live;++counts["allocated"];
++        return new History(owner,b,banks[b],pc,uncond);
++    }
++    bool prediction(const History &h) const {
++        const auto &s=banks.at(h.bank);
++        return h.uncond ? true : (s.choice[h.gh&(s.nc-1)]>1?h.gp:h.lp);
++    }
++    bool stale(const History &h,const char *phase) {
++        count(phase,h.owner,h.bank);
++        if(h.generation==banks[h.bank].generation)return false;
++        ++counts[std::string("stale/")+phase]; return true;
++    }
++    void speculate(History &h,bool taken) {
++        if(h.speculated)throw std::runtime_error("duplicate speculative update");
++        h.speculated=true;
++        if(stale(h,"speculate"))return;
++        auto &s=banks[h.bank];++s.writes;s.ghr=((s.ghr<<1)|taken)&s.mask();
++        if(!h.uncond)s.history[h.index]=(s.history[h.index]<<1)|taken;
++    }
++    static void train(uint8_t &v,bool taken) { if(taken) {if(v<3)++v;} else if(v)--v; }
++    void correct(History &h,bool taken) {
++        if(stale(h,"recover"))return;
++        auto &s=banks[h.bank];++s.writes;s.ghr=((h.gh<<1)|taken)&s.mask();
++        if(!h.uncond)s.history[h.index]=(h.lh<<1)|taken;
++    }
++    void release(History *&h) {
++        assert(h&&live);delete h;h=nullptr;--live;++counts["released"];
++    }
++    void commit(History *&h,bool taken) {
++        if(!stale(*h,"commit")) {
++            auto &s=banks[h->bank];++s.writes;
++            if(!h->uncond&&h->lp!=h->gp)
++                train(s.choice[h->gh&(s.nc-1)],h->gp==taken);
++            train(s.global[h->gh&(s.ng-1)],taken);
++            if(!h->uncond)train(s.local[h->lh&(s.nl-1)],taken);
++        }
++        release(h);
++    }
++    void squash(History *&h) {
++        if(!stale(*h,"squash")) {
++            auto &s=banks[h->bank];++s.writes;s.ghr=h->gh;
++            if(!h->uncond)s.history[h->index]=h->lh;
++        }
++        release(h);
++    }
++    void dump(const std::string &prefix) const {
++        std::ofstream f(prefix+".json");
++        if(!f)throw std::runtime_error("isolation summary open failed");
++        f<<"{\"mode\":\""<<mode<<"\",\"live\":"<<live<<",\"last_protected\":"<<lastProtected<<",\"counts\":{";
++        bool first=true;for(const auto &v:counts) {if(!first)f<<',';first=false;f<<'"'<<v.first<<"\":"<<v.second;}
++        f<<"},\"banks\":[";first=true;
++        for(const auto &b:banks) {if(!first)f<<',';first=false;
++            f<<"{\"local\":"<<b.nl<<",\"history\":"<<b.nh<<",\"global\":"<<b.ng<<",\"choice\":"<<b.nc
++             <<",\"logical_bits\":"<<b.bits()<<",\"generation\":"<<b.generation<<",\"hash\":"<<b.hash()<<'}';}
++        f<<"]}\n";
++    }
++};
++} }
++#endif
+diff --git a/src/cpu/pred/tournament.cc b/src/cpu/pred/tournament.cc
+index 35a4a1e..b8e6aae 100644
+--- a/src/cpu/pred/tournament.cc
++++ b/src/cpu/pred/tournament.cc
+@@ -40,6 +40,7 @@
+  */
+ 
+ #include "cpu/pred/tournament.hh"
++#include "sim/sim_exit.hh"
+ 
+ #include "base/bitfield.hh"
+ #include "base/intmath.hh"
+@@ -52,6 +53,7 @@ namespace branch_prediction
+ 
+ TournamentBP::TournamentBP(const TournamentBPParams &params)
+     : ConditionalPredictor(params),
++      banked(new isolation::Core(params.isolationMode)),
+       localPredictorSize(params.localPredictorSize),
+       localCtrBits(params.localCtrBits),
+       localCtrs(localPredictorSize, SatCounter8(localCtrBits)),
+@@ -70,6 +72,15 @@ TournamentBP::TournamentBP(const TournamentBPParams &params)
+       choiceCtrBits(params.choiceCtrBits),
+       choiceCtrs(choicePredictorSize, SatCounter8(choiceCtrBits))
+ {
++    const char *summary=std::getenv("ISOLATION_PREFIX");
++    if (summary) {
++        const std::string prefix(summary);
++        registerExitCallback([this,prefix] { banked->dump(prefix); });
++    }
++    fatal_if(params.numThreads!=1 || instShiftAmt!=0 || params.localPredictorSize!=2048 ||
++             params.localHistoryTableSize!=2048 || params.globalPredictorSize!=8192 ||
++             params.choicePredictorSize!=8192 || localCtrBits!=2 || globalCtrBits!=2 || choiceCtrBits!=2,
++             "isolation experiment supports only pinned single-thread Tournament geometry");
+     if (!isPowerOf2(localPredictorSize)) {
+         fatal("Invalid local predictor size!\n");
+     }
+@@ -125,6 +136,12 @@ TournamentBP::TournamentBP(const TournamentBPParams &params)
+     choiceThreshold = (1ULL << (choiceCtrBits - 1)) - 1;
+ }
+ 
++TournamentBP::~TournamentBP()
++{
++    const char *p=std::getenv("ISOLATION_PREFIX");
++    if (p) banked->dump(p);
++}
++
+ inline
+ unsigned
+ TournamentBP::calcLocHistIdx(Addr &branch_addr)
+@@ -152,6 +169,11 @@ TournamentBP::updateLocalHist(unsigned local_history_idx, bool taken)
+ Prediction
+ TournamentBP::lookup(ThreadID tid, Addr pc, void *&bp_history)
+ {
++    if (banked->mode!="P0") {
++        auto *h=banked->create(domain,pc,false); bp_history=h;
++        return predictWithDefaultLatency(banked->prediction(*h));
++    }
++    banked->legacy("predict",domain);
+     bool local_prediction;
+     unsigned local_history_idx;
+     unsigned local_predictor_idx;
+@@ -175,6 +197,7 @@ TournamentBP::lookup(ThreadID tid, Addr pc, void *&bp_history)
+ 
+     // Create BPHistory and pass it back to be recorded.
+     BPHistory *history = new BPHistory;
++    history->owner=domain;
+     history->globalHistory = globalHistory[tid];
+     history->localPredTaken = local_prediction;
+     history->globalPredTaken = global_prediction;
+@@ -199,10 +222,16 @@ TournamentBP::updateHistories(ThreadID tid, Addr pc, bool uncond, bool taken,
+                               Addr target, const StaticInstPtr &inst,
+                               void * &bp_history)
+ {
++    if (banked->mode!="P0") {
++        if (uncond) bp_history=banked->create(domain,pc,true);
++        banked->speculate(*static_cast<isolation::History *>(bp_history),taken); return;
++    }
+     assert(uncond || bp_history);
+     if (uncond) {
+         // Create BPHistory and pass it back to be recorded.
+         BPHistory *history = new BPHistory;
++        history->owner=domain;
++        banked->legacy("predict",domain);
+         history->globalHistory = globalHistory[tid];
+         history->localPredTaken = true;
+         history->globalPredTaken = true;
+@@ -212,6 +241,7 @@ TournamentBP::updateHistories(ThreadID tid, Addr pc, bool uncond, bool taken,
+         bp_history = static_cast<void *>(history);
+     }
+ 
++    banked->legacy("speculate",static_cast<BPHistory *>(bp_history)->owner);
+     // Update the global history for all branches
+     updateGlobalHist(tid, taken);
+ 
+@@ -228,10 +258,16 @@ TournamentBP::update(ThreadID tid, Addr pc, bool taken,
+                      void * &bp_history, bool squashed,
+                      const StaticInstPtr & inst, Addr target)
+ {
++    if (banked->mode!="P0") {
++        auto *h=static_cast<isolation::History *>(bp_history);
++        if (squashed) banked->correct(*h,taken); else banked->commit(h,taken);
++        bp_history=h; return;
++    }
+     assert(bp_history);
+ 
+     BPHistory *history = static_cast<BPHistory *>(bp_history);
+ 
++    banked->legacy(squashed?"recover":"commit",history->owner);
+     unsigned local_history_idx = calcLocHistIdx(pc);
+ 
+     assert(local_history_idx < localHistoryTableSize);
+@@ -306,8 +342,13 @@ TournamentBP::update(ThreadID tid, Addr pc, bool taken,
+ void
+ TournamentBP::squash(ThreadID tid, void * &bp_history)
+ {
++    if (banked->mode!="P0") {
++        auto *h=static_cast<isolation::History *>(bp_history);
++        banked->squash(h); bp_history=h; return;
++    }
+     BPHistory *history = static_cast<BPHistory *>(bp_history);
+ 
++    banked->legacy("squash",history->owner);
+     // Restore global history to state prior to this branch.
+     globalHistory[tid] = history->globalHistory;
+ 
+diff --git a/src/cpu/pred/tournament.hh b/src/cpu/pred/tournament.hh
+index f084dc8..5d74ee8 100644
+--- a/src/cpu/pred/tournament.hh
++++ b/src/cpu/pred/tournament.hh
+@@ -43,6 +43,8 @@
+ #define __CPU_PRED_TOURNAMENT_PRED_HH__
+ 
+ #include <vector>
++#include <memory>
++#include "cpu/pred/isolation_core.hh"
+ 
+ #include "base/sat_counter.hh"
+ #include "base/types.hh"
+@@ -70,6 +72,9 @@ class TournamentBP : public ConditionalPredictor
+      * Default branch predictor constructor.
+      */
+     TournamentBP(const TournamentBPParams &params);
++    ~TournamentBP();
++    void setDomain(unsigned d) override { domain=d; }
++    bool requiresDomainOwnership() const override { return banked->mode!="P0"; }
+ 
+     // Base class methods.
+     Prediction lookup(ThreadID tid, Addr pc, void *&bp_history) override;
+@@ -82,6 +87,8 @@ class TournamentBP : public ConditionalPredictor
+     void squash(ThreadID tid, void * &bp_history) override;
+ 
+   private:
++    std::unique_ptr<isolation::Core> banked;
++    unsigned domain=0;
+     /**
+      * Returns if the branch should be taken or not, given a counter
+      * value.
+@@ -124,6 +131,7 @@ class TournamentBP : public ConditionalPredictor
+ 
+         static int newCount;
+ #endif
++        unsigned owner=0;
+         unsigned globalHistory;
+         unsigned localHistoryIdx;
+         unsigned localHistory;

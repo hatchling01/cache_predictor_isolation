@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "assertions": 3399,
+  "reference_events": 3200,
+  "results": [
+    {
+      "test": "sparse_reference_decisions_and_state",
+      "mode": "P0",
+      "events": 640,
+      "status": "PASS"
+    },
+    {
+      "test": "sparse_reference_decisions_and_state",
+      "mode": "P0M",
+      "events": 640,
+      "status": "PASS"
+    },
+    {
+      "test": "sparse_reference_decisions_and_state",
+      "mode": "P1",
+      "events": 640,
+      "status": "PASS"
+    },
+    {
+      "test": "sparse_reference_decisions_and_state",
+      "mode": "P2",
+      "events": 640,
+      "status": "PASS"
+    },
+    {
+      "test": "sparse_reference_decisions_and_state",
+      "mode": "P3",
+      "events": 640,
+      "status": "PASS"
+    },
+    {
+      "test": "fixed_A_vary_B_decisions_and_full_state",
+      "mode": "P2",
+      "activity": [
+        0,
+        1,
+        7
+      ],
+      "status": "PASS"
+    },
+    {
+      "test": "fixed_A_vary_B_decisions_and_full_state",
+      "mode": "P3",
+      "activity": [
+        0,
+        1,
+        7
+      ],
+      "status": "PASS"
+    },
+    {
+      "test": "nested_squash_kernel_unknown_separation",
+      "mode": "P0M",
+      "status": "PASS"
+    },
+    {
+      "test": "nested_squash_kernel_unknown_separation",
+      "mode": "P1",
+      "status": "PASS"
+    },
+    {
+      "test": "nested_squash_kernel_unknown_separation",
+      "mode": "P2",
+      "status": "PASS"
+    },
+    {
+      "test": "nested_squash_kernel_unknown_separation",
+      "mode": "P3",
+      "status": "PASS"
+    },
+    {
+      "test": "P1_all_reset_state_and_all_stale_paths",
+      "status": "PASS"
+    }
+  ],
+  "additional_checks": [
+    "saturation",
+    "P0M_user_interference",
+    "P2_index_boundaries",
+    "original_bank_after_switch",
+    "all_histories_released",
+    "logging_environment_absent"
+  ],
+  "production_header_sha256": "b7c7172312ba48ce02c8f44bcf55d00b2d36e429eab88567ea50c7cd7bf17b40",
+  "command": [
+    "g++",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/patches/stage2b",
+    "/mnt/c/Users/USER/Downloads/computer_systems_project/cache_predictor_isolation/tests/stage2b/isolation_driver.cc",
+    "-o",
+    "/tmp/isolation-test-6qgm5l3m/driver"
+  ],
+  "host_seconds": 2.4771447180000052,
+  "self_peak_rss_kib": 18176,
+  "children_peak_rss_kib": 127236
+}

@@ -1,0 +1,984 @@
+{
+  "comparisons": [
+    {
+      "workload": "branch",
+      "variant": "disabled",
+      "compared_counters": 1700,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "branch",
+      "variant": "aggregate",
+      "compared_counters": 1700,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "branch",
+      "variant": "enabled",
+      "compared_counters": 1700,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache8",
+      "variant": "disabled",
+      "compared_counters": 1704,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache8",
+      "variant": "aggregate",
+      "compared_counters": 1704,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache8",
+      "variant": "enabled",
+      "compared_counters": 1704,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache128",
+      "variant": "disabled",
+      "compared_counters": 1704,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache128",
+      "variant": "aggregate",
+      "compared_counters": 1704,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache128",
+      "variant": "enabled",
+      "compared_counters": 1704,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache2048",
+      "variant": "disabled",
+      "compared_counters": 1741,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache2048",
+      "variant": "aggregate",
+      "compared_counters": 1741,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    },
+    {
+      "workload": "cache2048",
+      "variant": "enabled",
+      "compared_counters": 1741,
+      "differences": {},
+      "outputs_equal": true,
+      "equal": true
+    }
+  ],
+  "accounting": [
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 518538,
+      "observer": 518538,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 885,
+      "observer": 885,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 217,
+      "observer": 217,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 265824,
+      "observer": 265824,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 3113,
+      "observer": 3113,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 444,
+      "observer": 444,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 197,
+      "observer": 197,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 1637,
+      "observer": 1637,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 0,
+      "observer": 0,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 383617,
+      "observer": 383617,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 726,
+      "metadata_resets": 726,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 956,
+      "metadata_resets": 956,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 1637,
+      "metadata_resets": 1637,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 885,
+      "allocations_plus_merges": 885,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 518538,
+      "observer": 518538,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 885,
+      "observer": 885,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 217,
+      "observer": 217,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 265824,
+      "observer": 265824,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 3113,
+      "observer": 3113,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 444,
+      "observer": 444,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 197,
+      "observer": 197,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 1637,
+      "observer": 1637,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 0,
+      "observer": 0,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 383617,
+      "observer": 383617,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 726,
+      "metadata_resets": 726,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 956,
+      "metadata_resets": 956,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 1637,
+      "metadata_resets": 1637,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 885,
+      "allocations_plus_merges": 885,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 19380,
+      "observer": 19380,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 900,
+      "observer": 900,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 237,
+      "observer": 237,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 284394,
+      "observer": 284394,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 3229,
+      "observer": 3229,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 579,
+      "observer": 579,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 202,
+      "observer": 202,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 1793,
+      "observer": 1793,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 0,
+      "observer": 0,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 296061,
+      "observer": 296061,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 751,
+      "metadata_resets": 751,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 1091,
+      "metadata_resets": 1091,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 1793,
+      "metadata_resets": 1793,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 900,
+      "allocations_plus_merges": 900,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 19380,
+      "observer": 19380,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 900,
+      "observer": 900,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 237,
+      "observer": 237,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 284394,
+      "observer": 284394,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 3229,
+      "observer": 3229,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 579,
+      "observer": 579,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 202,
+      "observer": 202,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 1793,
+      "observer": 1793,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 0,
+      "observer": 0,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 296061,
+      "observer": 296061,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 751,
+      "metadata_resets": 751,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 1091,
+      "metadata_resets": 1091,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 1793,
+      "metadata_resets": 1793,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 900,
+      "allocations_plus_merges": 900,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 19413,
+      "observer": 19413,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 899,
+      "observer": 899,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 237,
+      "observer": 237,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 22339,
+      "observer": 22339,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 267288,
+      "observer": 267288,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 264662,
+      "observer": 264662,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 526163,
+      "observer": 526163,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 3713,
+      "observer": 3713,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 0,
+      "observer": 0,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 298032,
+      "observer": 298032,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 751,
+      "metadata_resets": 751,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 265174,
+      "metadata_resets": 265174,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 3713,
+      "metadata_resets": 3713,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 899,
+      "allocations_plus_merges": 899,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 19413,
+      "observer": 19413,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 899,
+      "observer": 899,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 237,
+      "observer": 237,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 22339,
+      "observer": 22339,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 267288,
+      "observer": 267288,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 264662,
+      "observer": 264662,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 526163,
+      "observer": 526163,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 3713,
+      "observer": 3713,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 0,
+      "observer": 0,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 298032,
+      "observer": 298032,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 751,
+      "metadata_resets": 751,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 265174,
+      "metadata_resets": 265174,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 3713,
+      "metadata_resets": 3713,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 899,
+      "allocations_plus_merges": 899,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 19459,
+      "observer": 19459,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 898,
+      "observer": 898,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 236,
+      "observer": 236,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 22395,
+      "observer": 22395,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 298011,
+      "observer": 298011,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 295382,
+      "observer": 295382,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 32975,
+      "observer": 32975,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 296618,
+      "observer": 296618,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 288426,
+      "observer": 288426,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 328788,
+      "observer": 328788,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 750,
+      "metadata_resets": 750,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 295894,
+      "metadata_resets": 295894,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 296618,
+      "metadata_resets": 296618,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 898,
+      "allocations_plus_merges": 898,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_hit",
+      "native_all_commands": 19459,
+      "observer": 19459,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "cache_miss",
+      "native_all_commands": 898,
+      "observer": 898,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "valid_eviction",
+      "native": 236,
+      "observer": 236,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_hit",
+      "native_all_commands": 22395,
+      "observer": 22395,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "cache_miss",
+      "native_all_commands": 298011,
+      "observer": 298011,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "valid_eviction",
+      "native": 295382,
+      "observer": 295382,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_hit",
+      "native_all_commands": 32975,
+      "observer": 32975,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "cache_miss",
+      "native_all_commands": 296618,
+      "observer": 296618,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "valid_eviction",
+      "native": 288426,
+      "observer": 288426,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "branch_commit",
+      "native": 328788,
+      "observer": 328788,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.icache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 750,
+      "metadata_resets": 750,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.cpu.dcache",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 295894,
+      "metadata_resets": 295894,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "cache": "system.l2",
+      "event": "allocations_vs_metadata_reset",
+      "allocations": 296618,
+      "metadata_resets": 296618,
+      "equal": true
+    },
+    {
+      "scope": "whole",
+      "event": "l1i_miss_targets",
+      "misses": 898,
+      "allocations_plus_merges": 898,
+      "equal": true
+    }
+  ],
+  "all_equal": true,
+  "accounting_passed": true
+}
