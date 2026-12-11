@@ -17,8 +17,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14300,
-      "sha256": "ce252ddc9ec974af1baf4984d068150f8c55e07db129c33b96861b54749b2754",
+      "bytes": 35466,
+      "sha256": "133a695e9eda9ba5a7b71df49e95fb78349e076a97174cb4fde344dc0a00c391",
       "changed_from_archive": true
     },
     {
@@ -149,15 +149,15 @@
     },
     {
       "path": "docs/GIT_REVIEW.md",
-      "bytes": 1451,
-      "sha256": "641dd67dae459fa0241cd1b2ea4aae7d2ac17788d8486947d1928559d3511232",
+      "bytes": 1625,
+      "sha256": "745e42e095578a20c89290a81f5befc204e141521d73818e3b54b736e79ade09",
       "changed_from_archive": true
     },
     {
       "path": "docs/README.md",
-      "bytes": 779,
-      "sha256": "db9934110a0b183472d84bf4205bcf3a47ff98f1d33671014e640f028dded5a4",
-      "changed_from_archive": false
+      "bytes": 1496,
+      "sha256": "b3c56a5038d55da18136337c445083db8451e2a54723324bf4f92855a6690799",
+      "changed_from_archive": true
     },
     {
       "path": "docs/STAGE1_README.md",
@@ -173,9 +173,9 @@
     },
     {
       "path": "docs/architectural_analysis/README.md",
-      "bytes": 2128,
-      "sha256": "c048b8eac693239320be5d394e8d21d50729b7a282c0cace41e4e9ebb70badca",
-      "changed_from_archive": false
+      "bytes": 5901,
+      "sha256": "132de70d0ec5e22810b49b10e15c09491fae4f433d080771cf89b8f185321b48",
+      "changed_from_archive": true
     },
     {
       "path": "docs/benchmark_characterization.md",
@@ -389,14 +389,14 @@
     },
     {
       "path": "docs/interaction_model/README.md",
-      "bytes": 2224,
-      "sha256": "4d24abbeabaf181210a231125d97f90cb15eb372ad91e15ed6a8b5aec8c21e63",
-      "changed_from_archive": false
+      "bytes": 5314,
+      "sha256": "eac2ba1f62dcd403d8a4b4dd9f2334f758e540a07d4784be30b9b29a7aa3d7a2",
+      "changed_from_archive": true
     },
     {
       "path": "docs/limitations/README.md",
-      "bytes": 2524,
-      "sha256": "4b0fbe8c7e9c4cc9db7c823cb35dede799625dc44c8ec400c787438cc5359a58",
+      "bytes": 2594,
+      "sha256": "2f152dd4412d4d7a3be217cb9ab2e931523bac110ebcb32a6c759780ce802f78",
       "changed_from_archive": true
     },
     {
@@ -407,9 +407,9 @@
     },
     {
       "path": "docs/mitigation_design/README.md",
-      "bytes": 2309,
-      "sha256": "2a3c0972a41fafbe5702c7db36bb645c905330ed522f57ba3c133b0061c58498",
-      "changed_from_archive": false
+      "bytes": 5493,
+      "sha256": "169133af9fa0401e78ce2aabf30bc5fb3ae7b711afdd002acfdbb85cb6e28fb1",
+      "changed_from_archive": true
     },
     {
       "path": "docs/predictor_isolation_architectures.md",
@@ -419,15 +419,15 @@
     },
     {
       "path": "docs/reproducibility/README.md",
-      "bytes": 3919,
-      "sha256": "da070db2b2fcf45fb56c72785ee4ef3c280ba611b84dc2d3de76595fdfe0c4fe",
-      "changed_from_archive": false
+      "bytes": 7595,
+      "sha256": "e622716cbfc647c9d85b631af17f0f7336a33da7cff39e3ea791b285dd82cd13",
+      "changed_from_archive": true
     },
     {
       "path": "docs/reproduction.md",
-      "bytes": 3758,
-      "sha256": "21c77afea8d67cc47671f57cad297d4cf19d298bd3fd0f1c17afd7743c424cd9",
-      "changed_from_archive": false
+      "bytes": 3900,
+      "sha256": "4b17c39838672c312fea79d4367cd0a11e5641adcf027883c9ee537e3410afe8",
+      "changed_from_archive": true
     },
     {
       "path": "docs/roi_methodology.md",
@@ -449,33 +449,33 @@
     },
     {
       "path": "docs/stage0/README.md",
-      "bytes": 2178,
-      "sha256": "51f74c9353f677db2761e03153bb3c5046ef758c49a6896dc60fafd545d164a8",
-      "changed_from_archive": false
+      "bytes": 12993,
+      "sha256": "8cd6f8185f0e61878a0047cc53f7abcd097c85b73de604a0d9bf060b3a59d1dd",
+      "changed_from_archive": true
     },
     {
       "path": "docs/stage1/README.md",
-      "bytes": 3284,
-      "sha256": "a6e888184703d01b60ea1fcf82daa6ffdd1df5d00c19c24411d120d231323151",
-      "changed_from_archive": false
+      "bytes": 20709,
+      "sha256": "28e066d0f9b9d662c95a4da14cfaf4f2b6305740fc810b928ef49514f788aa80",
+      "changed_from_archive": true
     },
     {
       "path": "docs/stage2a/README.md",
-      "bytes": 2457,
-      "sha256": "b672ae171970a994b544d812895fd5626df88d00a012456dd6763af8c20b3084",
-      "changed_from_archive": false
+      "bytes": 12824,
+      "sha256": "0d2e17ebb8926ab092a1b771f616d858093ec0e6e817aa456d3c9b75923e9d51",
+      "changed_from_archive": true
     },
     {
       "path": "docs/stage2b/README.md",
-      "bytes": 7196,
-      "sha256": "9c866f0847873121bbd4d6c4224ba4d122bf47b065a428e5d3ee4fc2b7f94a9e",
-      "changed_from_archive": false
+      "bytes": 22663,
+      "sha256": "07314fb0da8ef5cdb427be6c35122e48eb69c8a6cb3469f3f2a8cb504835294d",
+      "changed_from_archive": true
     },
     {
       "path": "docs/stage2c/README.md",
-      "bytes": 6159,
-      "sha256": "e833cd1ce677f6f5ee8545cb34ebeb9f9706304b60a248c15fde601e51e17b30",
-      "changed_from_archive": false
+      "bytes": 22923,
+      "sha256": "811a409a3834be18bf0a5dab5c4f7ad37155cc390d29db214bf60dbd4eb29640",
+      "changed_from_archive": true
     },
     {
       "path": "docs/stage2c/metrics.md",
@@ -485,9 +485,9 @@
     },
     {
       "path": "docs/stage3a/README.md",
-      "bytes": 9986,
-      "sha256": "4b3655412ab0cbaf45fd06f790f51c2507a7dd2e5cad038c8892e9e44ad6594c",
-      "changed_from_archive": false
+      "bytes": 21321,
+      "sha256": "1663c6439133504c01c91b11b6793383550856e43e094110e44b0dbcc2c77105",
+      "changed_from_archive": true
     },
     {
       "path": "docs/statistics.md",
@@ -1703,5 +1703,44 @@
     "png_files": 2,
     "secret_pattern_scan": "No matches in extracted snapshot; not a historical forensic audit"
   },
-  "original_development_history_included": false
+  "original_development_history_included": false,
+  "documentation_revision": {
+    "base_commit": "74f26abb9889d237ac23ee0d21a12582423c6e22",
+    "readme_word_counts": {
+      "README.md": {
+        "before": 1735,
+        "after": 4569
+      },
+      "docs/stage0/README.md": {
+        "before": 280,
+        "after": 1694
+      },
+      "docs/stage1/README.md": {
+        "before": 388,
+        "after": 2693
+      },
+      "docs/stage2a/README.md": {
+        "before": 303,
+        "after": 1693
+      },
+      "docs/stage2b/README.md": {
+        "before": 1039,
+        "after": 3106
+      },
+      "docs/stage2c/README.md": {
+        "before": 946,
+        "after": 3204
+      },
+      "docs/stage3a/README.md": {
+        "before": 1435,
+        "after": 2934
+      }
+    },
+    "markdown_files_checked": 45,
+    "broken_relative_links": [],
+    "protected_non_documentation_files_verified": 236,
+    "figures_regenerated": false,
+    "simulations": 0,
+    "compilations": 0
+  }
 }

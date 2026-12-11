@@ -35,3 +35,21 @@ The [Stage 3A runner](../../scripts/run/stage3a_pilot.py) and sibling lightweigh
 ```
 
 Sources: [compact extracts](../data/README.md), [figure captions](../figures/README.md), historical reports/manifests, patch hashes and recorded package versions. Images, checkpoints, executables/builds and large traces remain local due size and third-party licensing review. This is documented reproducibility, not a new clean-room rebuild.
+
+## Reading provenance before attempting reproduction
+
+The published repository is a clean submission snapshot. Its initial commit is not the original development commit graph, and its source patches identify simulator versions outside that graph. The immutable archive inventory records the extraction baseline; the clean-release inventory records the snapshot's current file hashes after permitted documentation changes and exclusions. Neither inventory asserts that omitted multi-gigabyte raw traces, executables or disk images are present. A reviewer can reproduce the published figures from compact data without being able to independently rerun every historical raw-event check.
+
+Expensive reproduction therefore starts with source and resource provenance, not with launching a convenient runner. Match the upstream and instrumented simulator commits, patch fingerprints, guest binary, inputs and checkpoint manifest. A changed binary embedded in an existing checkpoint is not repaired by changing a host path. A changed kernel or frontend configuration may invalidate the ownership contract even if the program boots. The clean snapshot withholds one third-party portable Patricia file because its separate license notice was absent from the evidence archive; its recorded historical measurements and provenance remain available, but redistribution/reconstruction requires the appropriate upstream notices.
+
+## Validation sequence and expected stopping behavior
+
+Native arithmetic/output checks precede scientific interpretation. Configuration checks confirm processor and cache parameters. Instrumentation equivalence compares the unchanged architectural populations; event accounting and independent replay then validate the observation stream. Full-system execution additionally requires scheduler corroboration, registration order, stable no-reuse address spaces, original-owner lifecycle balance and explicit unknowns. Cache snapshot totals reconcile with compatible native access/miss totals. A failed criterion should preserve its directory and stop further expansion rather than trigger automatic reruns.
+
+The Stage 3A journal is operational state, not a disposable cache. Failed initialization consumed an attempt and the replacement required explicit authorization, a distinct path and a documented ceiling increase. The accepted five-attempt journal is exhausted. Copying source into a fresh directory does not authorize resetting that scientific budget. New experimental execution requires separate approval and an explicitly defined new namespace; this documentation task performs none.
+
+## Portable paths and resource interpretation
+
+Examples use the user's native Linux project root and a repository working directory, rather than exposing the historical private filesystem. Relative links connect submitted artifacts; original sanitized manifests can still describe the shape of a local path. Those examples are not proof that resources are installed on another machine. Full restores need substantially more memory than the guest-visible 512 MiB because the configured backing range is larger. Sequential execution was therefore an experimental resource control, not merely an optimization convenience.
+
+KVM availability requires actual non-root read/write opening and API verification, not just a virtualization flag in cpuinfo. A group-membership update must be reflected in the invoking process. No device permission weakening, root gem5 invocation or Atomic substitution is part of the accepted path. Host timing and RSS are recorded independently of simulated cycles, and deterministic replay comparisons exclude those host-dependent quantities.

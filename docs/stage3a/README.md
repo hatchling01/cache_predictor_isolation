@@ -116,3 +116,86 @@ D has about 142 L1I MPKI but +7/+69 ROI cycles, near-null sensitivity. Streaming
 One initial KVM attempt failed because the ordinary group context lacked /dev/kvm access. The user authorized group membership, API-12 non-root verification and one distinct replacement linked to attempt 1; ceiling increased explicitly to five. Original failure remains FAILED, not experimental data. Four accepted runs consume the remaining attempts. Timeouts (120/20/150 s), group cleanup, locking, immutable failure evidence, journal reservation and preflight remain enforced.
 
 [Original report](../../reports/STAGE3A_REPORT.md), [all numeric fields/scopes](../data/stage3a.csv), [exact derivation](../interaction_model/README.md), [configuration](../../configs/experiments/stage3a/full_system.py), [analyzer](../../scripts/analysis/stage3a/analyze.py), [runner copy](../../scripts/run/stage3a_pilot.py). One input per condition, no confidence intervals or detailed FS causal attribution.
+
+## Detailed replacement-interaction investigation
+
+### 1. Motivation and research objectives
+
+Stage 2C showed that predictor isolation costs depend on branch pattern, history geometry and execution interval. It did not establish whether changing instruction-cache replacement would change the isolated-versus-shared contrast. Stage 3A therefore used a small matched factorial pilot: two existing controlled conditions, two predictor organizations and two replacement policies. The objective was an exact measured interaction, including null outcomes, rather than a new adaptive implementation or a broad replacement-policy ranking.
+
+### 2. Architectural fundamentals of replacement
+
+LRU records recent use and chooses the least recently touched candidate. Its effectiveness depends on recency predicting reuse. SRRIP instead maintains a small re-reference prediction value; an entry with a distant predicted reuse is an eviction candidate. In this implementation two-bit RRPV has values zero through three, with three most replaceable. Frequency-priority hits decrement toward zero, so repeated hits strengthen retention gradually. This differs from the hit-priority variant that immediately promotes every hit to the strongest state.
+
+### 3. Inherited problems and experimental controls
+
+A new policy could accidentally change other cache parameters, checkpoint behavior or instrumentation assumptions. The earlier observer included LRU timestamp snapshots, which would be unsafe if blindly cast onto SRRIP metadata. Existing checkpoints also needed source-based interpretation: they do not serialize resident classic-cache contents, so there is no valid saved timestamp state to reinterpret as RRPV. These compatibility questions were settled before the bounded run authorization; preparation itself did not establish runtime success.
+
+### 4. Alternatives considered
+
+Changing all cache levels would combine instruction-side retention with data-side and lower-level policy effects. Rebuilding a new policy would add implementation validation and compiler cost when native RRIP was already available. Expanding to many intervals or applications would exceed the bounded question. The selected native two-bit policy and four existing middle-interval cases provide a controlled first interaction measurement. They do not establish that RRIP is optimal, that another variant would behave similarly, or that the chosen inputs represent applications.
+
+### 5. Selected L1I-only design
+
+Only L1I replacement changes. L1D/L2 remain LRU with identical sizes, associativity, latency and other settings; the processor and predictor organizations stay fixed. This keeps the policy variable narrow, although changed L1I timing can still alter traffic reaching other levels. C/P0M and C/P2 reuse the interval-32 checkpoint; D/P0M and D/P2 reuse interval 8. All use the same binaries, useful totals, seeds and warm-up as their previously validated LRU reference points.
+
+### 6. Native algorithm and metadata behavior
+
+```text
+insert a valid line: RRPV = 2
+on a hit: decrement RRPV toward 0
+choose victim:
+    prefer invalid entry
+    otherwise select maximal RRPV candidate
+    age candidates toward maximum 3 when required
+```
+
+Native RRIPRP inherits BRRIPRP, configured `num_bits=2, btp=100, hit_priority=False`. The insertion path may still draw a random number, but every draw chooses the same insertion category at 100%. Candidate ordering resolves equal priority. These details matter because the experiment evaluates this actual frequency-priority implementation, not an unspecified generic RRIP label.
+
+### 7. Compatibility architecture
+
+BaseCache serialize/unserialize stores the dirty-data validity flag; accepted checkpoints mark it false. Replacement-policy sections contain no saved LRU table, and cache construction instantiates fresh metadata. The four accepted executions exercise the changed-policy cold-restore path; they do not validate conversion of warm cache state. Instrumentation uses a dynamic LRU-type guard before timestamp access and records unknown-LRU metadata for SRRIP. An unfiltered LRU replay is not an SRRIP victim oracle and was not misused as one.
+
+### 8. Matched experimental design
+
+For each workload, the four cells are LRU/P0M, LRU/P2, SRRIP/P0M and SRRIP/P2. Existing LRU data supplies two cells and the new runs supply two. P0M separates K/U state while sharing protected-user tables; P2 retains private half-entry user state. Thus predictor routing and policy changes are not conflated with returning to P0's all-domain baseline. Each cell has the same completed useful computation. The design supports an exact contrast at the measured point, not independent statistical estimation over a population.
+
+### 9. Validation and bounded execution
+
+Acceptance requires expected outputs, equal useful totals and matched retired ROI user instructions, independently corroborated registrations/turns, balanced original-owner histories, zero routing violations and six native cache access/miss crosschecks. Configuration comparison permits only the intended L1I replacement difference. A successful simulator exit alone is insufficient. All four accepted cases passed these requirements. The original KVM initialization failure remains a consumed attempt outside the scientific dataset, with a distinct explicitly authorized replacement linked to it.
+
+The safeguarded launcher limits simulation to 120 seconds, offline analysis to 20 and each complete invocation to 150, with separate Linux sessions, group termination and verified cleanup. A persistent five-attempt ceiling, exclusive lock, prelaunch device/API checks and result-directory protection prevent silent reruns. Actual execution was non-root. These safeguards protect the evidence process; they are not part of the simulated microarchitecture or a source of modeled performance gains.
+
+### 10. Workload C: cache and processor findings
+
+The complete tables above show L1I misses falling from 1,848 to 848 under P0M and 2,145 to 935 under P2, roughly 54–56% reductions. Replacements also fall from 1,556 to 763 and 1,581 to 773. ROI retired instructions remain 1,043,549. L1D misses remain zero; L2 changes from five to four for P0M and stays four for P2. The observed improvement is instruction-side and does not require claiming a broad change in data-cache behavior.
+
+Conditional-control MPKI changes only marginally: approximately 19.608 to 19.607 for P0M and 34.727 to 34.728 for P2. This matters because the large instruction-miss reduction is not accompanied by a similarly large improvement in branch-control accuracy. It is consistent with altered retention/timing under essentially similar control-error populations, but aggregate counters do not prove a unique reuse mechanism or exclude timing feedback. No direction-only or causal provenance claim is substituted for that evidence.
+
+### 11. Absolute improvement versus relative overhead
+
+C/P0M saves 7,055 ROI cycles; C/P2 saves 5,260. Both execute faster, but the difference between them grows from 146,522 to 148,317 cycles. The relative isolation denominator also changes: P0M becomes faster. Consequently relative ROI overhead increases from 16.838% to 17.184%, despite fewer misses in both modes. The isolated-minus-shared miss-count contrast simultaneously shrinks from 297 to 87. These are different functions of the same measurements, not contradictory results.
+
+Main-interval savings are larger: 41,376 cycles for P0M and 47,129 for P2. Main isolation overhead decreases from 7.727% to 7.597%. Initialization, synchronization, kernel activity and scope boundaries contribute to main/end-to-end behavior, so their gains cannot be assigned exclusively to the instructions inside the computation markers. The full CSV retains each scope's retired instructions and native IPC separately from elapsed cycles.
+
+### 12. Workload D: the meaningful near-null result
+
+D exhibits approximately 142 L1I miss MPKI under both policies. Miss counts change slightly upward, 197,819→197,838 and 197,823→197,845; ROI cycles rise only seven and 69. Conditional-control MPKI remains approximately 47.4, and L1D/L2 ROI misses remain 213/43. The result supplies no substantial performance benefit despite intense instruction-cache traffic. Streaming/conflict behavior and strong frontend aliases are plausible reasons that alternative retention has little leverage, but the pilot does not causally isolate them.
+
+### 13. Interaction derivation across execution scopes
+
+For each fixed scope, subtract the SRRIP shared-user cell from its isolated cell, then subtract the corresponding LRU difference. C ROI gives `(1,011,430−863,113)−(1,016,690−870,168)=+1,795`. Main gives `(2,129,917−1,979,525)−(2,177,046−2,020,901)=−5,753`. End-to-end yields −5,701. D's corresponding contrasts are +62, −18 and −194. Normalization always uses the same-scope LRU/P0M reference, not a denominator selected to make effects appear larger.
+
+The [mathematical table](../interaction_model/README.md) and [full-precision CSV](../data/interaction.csv) retain all normalized values. C ROI/main/end-to-end are approximately +0.206282%, −0.284675% and −0.069590%. D's are +0.002256%, −0.000558% and −0.002104%. These exact four-cell identities are not a fitted predictive or causal model.
+
+### 14. Outside-ROI arithmetic and scientific limits
+
+Subtracting ROI interaction from main interaction gives −7,548 cycles for C and −80 for D. End-to-end outside-ROI interactions are −7,496 and −256. This arithmetic locates the sign reversal outside the computation ROI without claiming which kernel instruction, cache event or overlap caused it. Equal useful application work does not guarantee identical asynchronous kernel instruction counts. Dividing cycle gains by miss reductions would not establish a causal miss penalty, because latency overlap, frontend starvation and execution timing are not held independently fixed.
+
+### 15. Lessons and proposed design implications
+
+The pilot supports two conclusions: replacement can change the measured isolation contrast, and high instruction pressure does not guarantee replacement leverage. It does not support an online policy selector yet. A future controller would need observable reuse/bottleneck signals, explicit transition costs, protected accounting and a broader evaluation. Predictor isolation guarantees must remain fixed; the project does not propose weakening them merely to improve a performance ratio. The existing adaptive design is a conceptual research direction, not a measured mitigation.
+
+### 16. Reproduction, provenance and exclusions
+
+The [original numerical report](../../reports/STAGE3A_REPORT.md), [all-scope comparison CSV](../data/stage3a.csv), [policy-aware analyzer](../../scripts/analysis/stage3a/analyze.py), [configuration](../../configs/experiments/stage3a/full_system.py) and [safeguarded runner](../../scripts/run/stage3a_pilot.py) preserve the accepted path. The exhausted journal and large raw evidence remain local. One input per controlled condition, no independent statistical replications, shared caches and target structures, no detailed FS wrong-path attribution and no physical predictor-reset latency remain explicit limitations. No pilot, test or plotting script was rerun for this expansion.

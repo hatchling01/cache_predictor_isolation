@@ -72,4 +72,4 @@ The simulator executable can be checked independently:
 "$HOME/cache_predictor_isolation/simulator/gem5/build/X86/gem5.opt" --build-info
 ```
 
-Local Git excludes simulator trees, generated binaries, venvs, caches, archives and large complete static-libc disassemblies. The small branch-function disassembly and source/configuration/scripts, raw stats, manifests and reports can be tracked. No remote repository or publication is authorized or configured by this work.
+Local Git excludes simulator trees, generated binaries, venvs, caches, archives and large complete static-libc disassemblies. The small branch-function disassembly and source/configuration/scripts, raw stats, manifests and reports can be tracked. That statement described the historical Stage 0 setup. The clean submission is now published at https://github.com/hatchling01/cache_predictor_isolation; the original development repository remains preserved separately.
