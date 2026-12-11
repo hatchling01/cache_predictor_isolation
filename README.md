@@ -2,7 +2,7 @@
 
 ---
 
-## Part I ? Presentation Paper-Format Report
+## Part I — Presentation Paper-Format Report
 
 **Title:** SSD Garbage Collection and Tail Latency: A Systematization of Hidden Work, Interference, and Predictability
 
@@ -18,7 +18,7 @@ This report constitutes a separate coursework deliverable and is not part of the
 
 ---
 
-## Part II ? Research Project: Cost of Cache Replacement with Branch Predictor Isolation
+## Part II — Research Project: Cost of Cache Replacement with Branch Predictor Isolation
 
 The remainder of this README documents the independent architectural research project, including its implementation, experimental methodology, validation, quantitative findings, architectural insights and proposed future directions.
 
