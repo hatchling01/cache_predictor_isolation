@@ -1,5 +1,29 @@
 # Cost of Cache Replacement with Branch Predictor Isolation
 
+---
+
+## Part I ? Presentation Paper-Format Report
+
+**Title:** SSD Garbage Collection and Tail Latency: A Systematization of Hidden Work, Interference, and Predictability
+
+**Author:** Navnil Choudhury
+
+**Document type:** Independent presentation paper-format report.
+
+**[Read the complete presentation paper-format report (PDF)](00_presentation_paper_format_report/Presentation_Paper_Format_Report_SSD_Garbage_Collection_and_Tail_Latency.pdf)**
+
+This independent literature-based report examines SSD garbage collection, foreground interference, tail latency, maintenance scheduling, reliability tradeoffs, and the predictability of storage-system performance.
+
+This report constitutes a separate coursework deliverable and is not part of the cache replacement and branch predictor isolation research project described below. Its literature-derived observations and published numerical results are independent of the original experiments conducted for the research project.
+
+---
+
+## Part II ? Research Project: Cost of Cache Replacement with Branch Predictor Isolation
+
+The remainder of this README documents the independent architectural research project, including its implementation, experimental methodology, validation, quantitative findings, architectural insights and proposed future directions.
+
+---
+
 ## Executive summary
 
 **Measured:** changing only L1I from LRU to frequency-priority two-bit SRRIP reduces workload C's L1I misses **1,848→848** with shared-user prediction and **2,145→935** with partitioned prediction. Both computation ROI times improve, yet relative ROI isolation overhead rises **16.838%→17.184%**. Main-interval overhead falls **7.727%→7.597%**. Exact cycle interactions are **+1,795 ROI, −5,753 main, −5,701 end-to-end**. Workload D has approximately **142 L1I miss MPKI** yet nearly null replacement sensitivity. High cache pressure alone does not predict policy effectiveness.

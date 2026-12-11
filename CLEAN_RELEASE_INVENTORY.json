@@ -10,6 +10,13 @@
       "changed_from_archive": false
     },
     {
+      "path": "00_presentation_paper_format_report/Presentation_Paper_Format_Report_SSD_Garbage_Collection_and_Tail_Latency.pdf",
+      "bytes": 686962,
+      "sha256": "2a2bd4e92ecd4139a83d75c887ed73f4eaaae58d0fe067e29309410cb2813bcc",
+      "changed_from_archive": false,
+      "source": "Separately supplied independent coursework PDF, not present in original research evidence archive."
+    },
+    {
       "path": "FILE_INVENTORY.json",
       "bytes": 87338,
       "sha256": "5a328f99c1cfe54047f25c15fbabb1ad8ece64610478afd7da9e3a9d972b1293",
@@ -17,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 55580,
-      "sha256": "6ed37791ecb28d7f2bf23c2c841b48e824038dc0b39db5e79ae27e72015f2dfa",
+      "bytes": 56887,
+      "sha256": "287c561a2886235f6a7573ac77be9791c08fca8173b859a5e3af00c2f5485b1c",
       "changed_from_archive": true
     },
     {
@@ -1764,5 +1771,16 @@
     "checked_in_numerical_consistency": true,
     "simulations": 0,
     "compilations": 0
+  },
+  "independent_coursework_deliverable": {
+    "title": "SSD Garbage Collection and Tail Latency: A Systematization of Hidden Work, Interference, and Predictability",
+    "author": "Navnil Choudhury",
+    "path": "00_presentation_paper_format_report/Presentation_Paper_Format_Report_SSD_Garbage_Collection_and_Tail_Latency.pdf",
+    "pages": 11,
+    "page_count_verification": "Independent verification supplied by user; matching SHA-256 establishes identical original document.",
+    "bytes": 686962,
+    "sha256": "2a2bd4e92ecd4139a83d75c887ed73f4eaaae58d0fe067e29309410cb2813bcc",
+    "relationship": "Separate literature-based presentation deliverable; not an experimental stage or result of the cache/predictor project.",
+    "previous_research_readme_preserved": true
   }
 }
