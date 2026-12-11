@@ -1,5 +1,13 @@
 # Stage 2B — implemented ownership and isolation
 
+## Key Findings, Insights and Implications
+
+* Every prediction retains original owner/bank metadata through updates and recovery; current task identity cannot substitute for it.
+* P1 generations prevent delayed pre-reset operations from contaminating the cleared bank.
+* P0M is the matched user-isolation reference; P2 changes histories as well as entry allocation.
+* Functional conditional-table validation is not physical hardware evidence or complete BTB/RAS/indirect/processor security.
+
+
 ## Actual organization
 
 Scope: X86, one coupled-front-end hardware thread/core, cooperative A/B registration, nopti/nokaslr, no address-space reuse. BTB, RAS, indirect prediction, shared caches and LRU are unchanged. No pipeline serialization or physical reset latency was added.

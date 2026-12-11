@@ -1,5 +1,5 @@
 {
-  "scope": "Clean-release hashes excluding inventory self-hash. FILE_INVENTORY.json is the immutable original verified archive baseline.",
+  "scope": "Clean-release SHA-256 hashes describe committed Git file bytes; inventory excludes its own self-hash. Optional working_tree_sha256 records checkout line-ending differences. FILE_INVENTORY.json remains the original immutable archive baseline.",
   "source_archive_sha256": "5d2f888b94ff6a11ed09dbb5d0bc9041048e6cdd9f8674aca11ce14f1d70d7ce",
   "original_archive_hashes_verified": 281,
   "files": [
@@ -17,8 +17,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 35466,
-      "sha256": "133a695e9eda9ba5a7b71df49e95fb78349e076a97174cb4fde344dc0a00c391",
+      "bytes": 55580,
+      "sha256": "6ed37791ecb28d7f2bf23c2c841b48e824038dc0b39db5e79ae27e72015f2dfa",
       "changed_from_archive": true
     },
     {
@@ -173,9 +173,10 @@
     },
     {
       "path": "docs/architectural_analysis/README.md",
-      "bytes": 5901,
-      "sha256": "132de70d0ec5e22810b49b10e15c09491fae4f433d080771cf89b8f185321b48",
-      "changed_from_archive": true
+      "bytes": 5900,
+      "sha256": "1585cea51b4d6efc03684a0d6bd9d3ced5d001d211c8f94e16a073969cd455c4",
+      "changed_from_archive": true,
+      "working_tree_sha256": "132de70d0ec5e22810b49b10e15c09491fae4f433d080771cf89b8f185321b48"
     },
     {
       "path": "docs/benchmark_characterization.md",
@@ -389,9 +390,10 @@
     },
     {
       "path": "docs/interaction_model/README.md",
-      "bytes": 5314,
-      "sha256": "eac2ba1f62dcd403d8a4b4dd9f2334f758e540a07d4784be30b9b29a7aa3d7a2",
-      "changed_from_archive": true
+      "bytes": 5313,
+      "sha256": "b11d32239238973139d3da27c63ae26e8495b75d449b63392ba6f954db656a47",
+      "changed_from_archive": true,
+      "working_tree_sha256": "eac2ba1f62dcd403d8a4b4dd9f2334f758e540a07d4784be30b9b29a7aa3d7a2"
     },
     {
       "path": "docs/limitations/README.md",
@@ -407,9 +409,10 @@
     },
     {
       "path": "docs/mitigation_design/README.md",
-      "bytes": 5493,
-      "sha256": "169133af9fa0401e78ce2aabf30bc5fb3ae7b711afdd002acfdbb85cb6e28fb1",
-      "changed_from_archive": true
+      "bytes": 5492,
+      "sha256": "d686a6b8085944eb51b777eace4db0d95f91c13b1ab9d9eeb600524f19e20c85",
+      "changed_from_archive": true,
+      "working_tree_sha256": "169133af9fa0401e78ce2aabf30bc5fb3ae7b711afdd002acfdbb85cb6e28fb1"
     },
     {
       "path": "docs/predictor_isolation_architectures.md",
@@ -419,9 +422,10 @@
     },
     {
       "path": "docs/reproducibility/README.md",
-      "bytes": 7595,
-      "sha256": "e622716cbfc647c9d85b631af17f0f7336a33da7cff39e3ea791b285dd82cd13",
-      "changed_from_archive": true
+      "bytes": 7594,
+      "sha256": "5a46b36b081534c99fd67b98f25a7bf318e63133cb941f57d84af2a3282ab30f",
+      "changed_from_archive": true,
+      "working_tree_sha256": "e622716cbfc647c9d85b631af17f0f7336a33da7cff39e3ea791b285dd82cd13"
     },
     {
       "path": "docs/reproduction.md",
@@ -449,32 +453,32 @@
     },
     {
       "path": "docs/stage0/README.md",
-      "bytes": 12993,
-      "sha256": "8cd6f8185f0e61878a0047cc53f7abcd097c85b73de604a0d9bf060b3a59d1dd",
+      "bytes": 13520,
+      "sha256": "0f26112c78f458e98288a271184da506684886b29021025a13badc5e299da192",
       "changed_from_archive": true
     },
     {
       "path": "docs/stage1/README.md",
-      "bytes": 20709,
-      "sha256": "28e066d0f9b9d662c95a4da14cfaf4f2b6305740fc810b928ef49514f788aa80",
+      "bytes": 21224,
+      "sha256": "d998645501d9d3ce077ea36a9918e31b55341e5da6a8828ae325619c45cbf089",
       "changed_from_archive": true
     },
     {
       "path": "docs/stage2a/README.md",
-      "bytes": 12824,
-      "sha256": "0d2e17ebb8926ab092a1b771f616d858093ec0e6e817aa456d3c9b75923e9d51",
+      "bytes": 13318,
+      "sha256": "f840eaeb474414582811fdfdd64e2a6c91d140c5585bee775ff9af2e8b503419",
       "changed_from_archive": true
     },
     {
       "path": "docs/stage2b/README.md",
-      "bytes": 22663,
-      "sha256": "07314fb0da8ef5cdb427be6c35122e48eb69c8a6cb3469f3f2a8cb504835294d",
+      "bytes": 23155,
+      "sha256": "9f6bd5d5c97440c42c7e6b61e4b7016f65824c0da9f6f07d2ee1ae8949745544",
       "changed_from_archive": true
     },
     {
       "path": "docs/stage2c/README.md",
-      "bytes": 22923,
-      "sha256": "811a409a3834be18bf0a5dab5c4f7ad37155cc390d29db214bf60dbd4eb29640",
+      "bytes": 23430,
+      "sha256": "1e43e0d5e0a0bd162a483934d1c67b4ba997bc5445b19eb8b8a38f91330f696b",
       "changed_from_archive": true
     },
     {
@@ -485,8 +489,8 @@
     },
     {
       "path": "docs/stage3a/README.md",
-      "bytes": 21321,
-      "sha256": "1663c6439133504c01c91b11b6793383550856e43e094110e44b0dbcc2c77105",
+      "bytes": 21848,
+      "sha256": "97687e6b6ebd7db66288f18b3a7f058f0138263e4a03ff0b836c1b109a50a2e8",
       "changed_from_archive": true
     },
     {
@@ -1740,6 +1744,24 @@
     "broken_relative_links": [],
     "protected_non_documentation_files_verified": 236,
     "figures_regenerated": false,
+    "simulations": 0,
+    "compilations": 0
+  },
+  "readme_final_update": {
+    "base_commit": "bd120f196ae9353c1efbe0d187b35c7ace668b9d",
+    "root_before_words": 4569,
+    "root_after_words": 7185,
+    "required_sections": [
+      "Key Experimental Findings",
+      "Summary of Original Contributions",
+      "Architectural Insights and Lessons Learned",
+      "Simplifying Assumptions vs. Experimental Evidence",
+      "Architectural Design Recommendations"
+    ],
+    "relative_link_failures": [],
+    "section_anchor_failures": [],
+    "protected_files_verified": 274,
+    "checked_in_numerical_consistency": true,
     "simulations": 0,
     "compilations": 0
   }

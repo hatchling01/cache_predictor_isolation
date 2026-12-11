@@ -1,5 +1,13 @@
 # Stage 2A — full-system Linux execution
 
+## Key Findings, Insights and Implications
+
+* This is full-system feasibility and repeatability evidence, not representative isolation performance.
+* Real scheduler corroboration replaces artificial simulator-context assumptions; CR3 alone does not name a task.
+* Accepted restores match 43,184 non-host counters while reconstructing cold cache/predictor state, not saving warm history.
+* Startup ordering and non-root KVM access are reproducibility requirements, not experimental treatments.
+
+
 **Feasibility validated.** SE lacks simulated kernel scheduling/address-space transitions. Changing gem5 ThreadID or swapping an SE program cannot establish OS domain isolation. Existing Stage 1 gem5 boots Linux 5.4.49 / Ubuntu 18.04; KVM accelerates preparation and checkpoints, then O3 measures the controlled workload. Atomic preparation was measured but too expensive; it was not substituted for the accepted KVM path. `m5.simulate(0)` after restore handles startup before takeover.
 
 The board keeps 16 GiB backing while Linux sees `mem=512M`. Two forked processes pinned to CPU 0 alternate through blocking pipes. Independent ftrace corroborates all twelve turns and 24 work markers: 51 switches overall, 11 direct A/B switches. Final A/B values 588 / 15295377651975089524 match independent arithmetic. Marked bodies total 4,600 user instructions / 5,273 cycles.

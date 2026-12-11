@@ -1,5 +1,13 @@
 # Stage 0 — trustworthy architecture baseline
 
+## Key Findings, Insights and Implications
+
+* Infrastructure validation established a pinned O3/cache reference, not isolation performance: three branch runs match 1,700 non-host counters.
+* Working-set sensitivity is real in this model, but the pointer chase is data-side evidence, not speculative instruction pollution.
+* Independent native outputs and compatible statistic populations are prerequisites for later observer claims.
+* SE cannot establish actual Linux process switching, motivating the later full-system gate.
+
+
 **Validated infrastructure, not an isolation performance claim.** gem5 v26.0.0.0, upstream commit `fed0e07e930fecf1e73dce94dd44e69a5bf70c46`, was selected for inspectable O3 speculation, classic caches, request lifetimes and configurable predictor/replacement state. Simulation enables controlled mechanism experiments; matching real hardware is not established.
 
 One X86 O3 core/thread, four-wide fetch/decode/rename/dispatch/issue/writeback/commit, ROB 192, LQ/SQ 32, fetch buffer 64 bytes and queue 32. Requested 3 GHz uses 333 ps ticks. L1I/L1D 32 KiB and L2 512 KiB, eight-way, 64-byte lines, LRU, no prefetchers. DDR4-2400, one channel/rank, 16 GiB backing. Tournament: 2,048 local counters/histories and 8,192 global/choice counters, all counters two-bit; SimpleBTB 4,096 entries, RAS 16, indirect predictor. Seed 5489. These experiments use syscall emulation.

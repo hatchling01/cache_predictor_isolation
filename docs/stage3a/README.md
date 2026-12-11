@@ -1,5 +1,13 @@
 # Stage 3A — measured replacement interaction
 
+## Key Findings, Insights and Implications
+
+* C's large L1I miss reductions improve both absolute ROI times while increasing the relative isolation overhead.
+* The measured miss-count contrast shrinks 297?87 without establishing a causal wrong-path pollution reduction.
+* Interaction changes sign across C's ROI/main boundaries; D remains nearly insensitive despite high miss pressure.
+* Four controlled cells support exact descriptive contrasts, not statistical generalization, predictive regression or validated adaptation.
+
+
 **Four validated SRRIP experiments:** C interval 32, D interval 8; P0M/P2 each, matched to existing LRU reference. Same binary, input, work, checkpoint, warm-up, CPU and predictor; only L1I policy changes. L1D/L2 stay LRU to hold secondary replacement fixed.
 
 Native RRIPRP inherits BRRIPRP: two-bit RRPV, btp=100, hit_priority=false. Validity plus RRPV 0–3; insert at 2, decrement toward 0 on hit (frequency priority), prefer invalid/max-RRPV candidates and age candidates toward 3. This is not hit-priority reset-to-zero. LRU uses recency timestamps. Native insertion still draws RNG, but btp=100 makes its insertion selection deterministic.

@@ -1,5 +1,13 @@
 # Stage 2C — aggregate characterization complete
 
+## Key Findings, Insights and Implications
+
+* The 66 accepted aggregate cases establish four controlled regimes, not one universal isolation penalty.
+* A's interval sensitivity differs from C's persistent geometry cost; requested units are not retired instruction counts.
+* B's modest private-state ROI gains coexist with higher middle-interval main costs under both tested polarities.
+* D combines pressure and frontend aliasing; detailed FS attribution and exact reset-aligned recovery remain unresolved.
+
+
 **Detailed full-system speculative provenance and exact reset-aligned recovery remain unresolved.** 60 primary cases (four conditions × three intervals × five modes), five reversed-polarity B cases and one deterministic repeat: 66 validated simulations, 13 complete five-mode points, 195 matched contrasts. Planned selected detailed traces were not executed; Stage 1 SE evidence does not replace them.
 
 A derived loader accepts a new payload instead of resuming the old fixed continuation. Each condition/interval/input uses one payload-ready KVM checkpoint, identical across modes, with cold O3 predictor/cache state and fixed warm-up. Both processes register before warm-up and remain alive during direct evidence export. Measured arithmetic resets independently of warm-up. Blocking pipes alternate actual guest processes; ftrace corroborates scheduling.

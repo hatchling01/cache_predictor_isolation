@@ -26,6 +26,98 @@ Predictor isolation limits selected cross-domain predictor interference but chan
 
 [Figure gallery](docs/figures/README.md) · [Compact datasets](docs/data/README.md) · [Reports](reports/) · [Patches](patches/) · [Configurations](configs/) · [Tests](tests/).
 
+## Reading guide
+
+Start with the findings and contributions below for the scientific outcome. The existing stage navigation leads to implementation, validation, failures and complete quantitative tables. For design decisions, read [Architectural Insights and Lessons Learned](#architectural-insights-and-lessons-learned), [Simplifying Assumptions vs. Experimental Evidence](#simplifying-assumptions-vs-experimental-evidence), and [Architectural Design Recommendations](#architectural-design-recommendations). The detailed narrative and its conclusion remain below; no single architecture is presented as universally best.
+
+## Key Experimental Findings
+
+| Finding | Quantitative evidence | Why it matters | Detailed stage |
+|---|---|---|---|
+| Cache effects outlive recovery | 175 nonmerged fills and 51 evictions after matching fetch squash | Architectural rollback does not undo accepted cache work | [Stage 1](docs/stage1/README.md) |
+| Bad-path association does not imply uselessness | 8,643 later committed hits on 92 lines | Provenance and eventual utility differ | [Stage 1](docs/stage1/README.md) |
+| Reset sensitivity depends on useful intervals | A/P1 ROI overhead 5.1106%?0.1068% | Retention/relearning matters even for predictable work | [Stage 2C](docs/stage2c/README.md) |
+| Isolation can modestly improve ROI execution | B/P2 ?0.3107%, B/P3 ?0.3027%, middle interval | Removing sharing can offset isolation costs, within scope | [Stage 2C](docs/stage2c/README.md) |
+| Long intervals do not remove geometry cost | C/P2 middle ROI overhead 16.8384% | History width and aliasing are not switch counts | [Stage 2B](docs/stage2b/README.md), [2C](docs/stage2c/README.md) |
+| Pressure alone does not predict policy benefit | D ?142 L1I miss MPKI; replacement ROI change +7/+69 cycles | Reuse and frontend constraints require separate evidence | [Stage 3A](docs/stage3a/README.md) |
+| SRRIP reduces the measured miss contrast | C isolated-minus-shared misses 297?87 | A cache-count improvement need not lower the cycle contrast | [Stage 3A](docs/stage3a/README.md) |
+| Fewer misses can coexist with higher relative overhead | C ROI overhead 16.8384%?17.1840% | Absolute gains and changing denominators answer different questions | [Interaction model](docs/interaction_model/README.md) |
+| Interaction is workload- and boundary-dependent | C: +1,795/?5,753/?5,701 cycles; D: +62/?18/?194 | Joint measurements are required in each execution scope | [Interaction model](docs/interaction_model/README.md) |
+
+### Finding 1 ? accepted cache work can survive branch recovery
+
+The Stage 1 whole-program branch trace records 195 wrong-associated L1I fills, 58 valid evictions and 126,645 replacement touches. Its conservative nonmerged subset includes 175 fills and 51 evictions after the matching actual fetch squash. The relevant requests were created earlier: recovery discards speculative CPU work but does not recall every accepted transaction or reverse cache metadata. These are observed associations and lifetimes, not counts of causally harmful or avoidable wrong-path misses. [Event definitions and validation](docs/stage1/README.md).
+
+### Finding 2 ? wrong-associated allocations are not uniformly useless
+
+Later committed requests hit observed wrong-associated allocations 8,643 times across 92 distinct physical lines while those allocations remain resident. This establishes subsequent use, not that speculation causally enabled the hits or produced a net benefit. Bandwidth, displacement and timing costs may coexist. L1I precise-associated coverage is 93.9458%; the remaining 6.0542% is explicitly mixed/unknown rather than silently assigned. The [instrumentation figure](#5-establishing-trustworthy-observation-rather-than-complete-labels) and [Stage 1 account](docs/stage1/README.md) distinguish origin, consumers and utility.
+
+### Finding 3 ? predictor isolation is several architectural tradeoffs
+
+P0 retains legacy all-domain sharing; P0M separates kernel/unknown while sharing A/B; P1 logically resets user state; P2 retains private half-entry banks; P3 retains full private banks. P0M is the matched user-isolation reference because its K/U routing matches the isolated modes. Comparisons then distinguish state loss, sharing and history geometry rather than treating isolation as one fixed penalty. All modes still share BTB/RAS/indirect prediction. [Actual routing, histories and recovery](docs/stage2b/README.md).
+
+### Finding 4 ? reset overhead depends on actual execution intervals
+
+For A, P1's ROI cycle overhead against P0M falls from 5.1106% to 0.1068% as median retired user instructions per turn increase from 1,065 to 65,709. Fixed useful totals make this an interval comparison rather than more computation receiving credit. The result is consistent with amortizing relearning/retention costs, but does not establish an exact first-instruction-after-reset recovery curve. Logical clearing has zero modeled physical latency. [Intervals and measurement boundaries](docs/stage2c/README.md).
+
+### Finding 5 ? isolation can improve a controlled computation ROI
+
+In B's middle interval, P2/P3 improve ROI cycles against P0M by 0.3107%/0.3027% for seed 11, and 0.3929%/0.3849% under reversed polarity, seed 12. These modest gains are consistent with sharing sensitivity at opposing branch PCs. They do not prove direction-only interference. Total-main cycles instead increase by 0.2233%/0.2211% and 0.3804%/0.3956%, respectively. The benefit therefore depends on the measured objective, not just the predictor label. [Full five-mode characterization](docs/stage2c/README.md), [all-scope data](docs/data/stage2c.csv).
+
+### Finding 6 ? longer intervals do not eliminate history-sensitive costs
+
+C's P1/P2/P3 ROI overheads against P0M are:
+
+| Work units per turn | Median P0M user instructions per turn | P1 | P2 | P3 |
+|---|---:|---:|---:|---:|
+| 2 | 1,057 | +9.9780% | +14.1866% | +11.6440% |
+| 32 | 16,304 | +13.3148% | +16.8384% | +13.2041% |
+| 512 | 260,272 | +16.4250% | +12.3926% | +9.1852% |
+
+Unlike A's reset-sensitive regime, these substantial nonmonotonic differences persist with longer useful intervals. P2 changes history widths as well as tables, and finite learning/aliasing remain relevant; their individual causal contributions were not isolated. The existing [interval](#11-four-observed-regimes-without-a-universal-ranking) and control-error plots show why switching frequency alone is insufficient. [Stage 2C](docs/stage2c/README.md).
+
+### Finding 7 ? matching entries is not matching capability or physical cost
+
+Two half user banks use 57,368 logical bits versus a full user's 59,405. Local/global history widths narrow from 11/13 to 10/12 bits, changing both information and indexing geometry. Persistent totals P0/P0M/P1/P2/P3 are 59,405/178,345/178,411/176,308/237,750 bits, including the modeled K/U and common control where applicable. Saved per-prediction tags are additional. These are logical counts, not synthesized timing, power or area. [Storage derivation and invariants](docs/stage2b/README.md).
+
+### Finding 8 ? high pressure does not guarantee isolation or replacement sensitivity
+
+D's selected middle interval has roughly 142 L1I misses per thousand retired instructions, yet P2's LRU ROI contrast is only ?34 cycles and SRRIP changes P0M/P2 ROI by +7/+69 cycles. Its 65,540-byte code body also aliases in BTB/local-history indices. The observation challenges an MPKI-only policy choice but does not identify whether streaming, conflicts or frontend constraints dominate the null response. D is a combined-pressure experiment, not a pure cache-capacity manipulation. [Stage 2C](docs/stage2c/README.md), [Stage 3A](docs/stage3a/README.md).
+
+### Finding 9 ? SRRIP shrinks the measured isolation-associated miss contrast
+
+C's L1I miss counts change 1,848?848 for P0M and 2,145?935 for P2: reductions of 54.11% and 56.41%. The isolated-minus-shared difference shrinks 297?87, a 70.71% reduction. These are system-wide computation-ROI measurements, not identified wrong-path misses or a proven reduction of causal pollution. The [replacement miss figure](#principal-measured-results) displays both C improvements alongside D's near-null response. [Complete policy comparison](docs/stage3a/README.md).
+
+### Finding 10 ? fewer misses need not lower relative isolation cost
+
+Under SRRIP, C ROI cycles improve 870,168?863,113 for P0M and 1,016,690?1,011,430 for P2. Shared prediction saves more cycles, 7,055 versus 5,260, so the isolation difference grows while its shared-reference denominator becomes smaller. Relative overhead rises 16.8384%?17.1840%. Conditional-control errors are almost unchanged: 20,462?20,461 and 36,239?36,240. That observation constrains interpretation; it is not proof that direction-only accuracy stayed fixed. [Denominator analysis](docs/interaction_model/README.md).
+
+### Finding 11 ? the interaction changes with scope and workload
+
+| Workload | ROI I / same-scope LRU P0M | Main I / same-scope LRU P0M | End-to-end I / same-scope LRU P0M |
+|---|---:|---:|---:|
+| C | +1,795 / +0.206282% | ?5,753 / ?0.284675% | ?5,701 / ?0.069590% |
+| D | +62 / +0.002256% | ?18 / ?0.000558% | ?194 / ?0.002104% |
+
+For C, main minus ROI interaction is ?7,548 cycles. This arithmetic locates a scope contribution but does not causally assign it to kernel instructions, synchronization or cache latency. Each normalization uses its own scope's LRU/P0M cycles. The [four-cell identity](docs/interaction_model/README.md) is an exact measured decomposition, not a fitted predictive model. Computation-only and broader execution conclusions can both be correct because they answer different questions.
+
+### Finding 12 ? correctness is demonstrated within a defined scope
+
+Validation precedes interpretation: architectural observer equivalence and independent replay, 3,399 production-core assertions, 66 accepted planned aggregate cases (60 primary, five polarity, one repeat), 13 full five-mode points, 195 matched contrasts and four new SRRIP cases form the evidence chain. These are engineering/validation contributions, not additional independent statistical samples. Deterministic replay does not establish population confidence. Cooperative ownership, conditional-direction scope and unresolved detailed FS provenance remain explicit. [Validation stages](docs/README.md), [scientific limits](docs/limitations/README.md).
+
+## Summary of Original Contributions
+
+These are contributions of this course project, not claims of first-ever research novelty or physical RTL implementation.
+
+| Contribution | Artifact/mechanism | Validation | Status |
+|---|---|---|---|
+| Request-level speculative cache observation | [Observer patch](patches/stage1/current.json), independent unfiltered LRU replay | Equivalence, event/MSHR/metadata partitions, directed checks | Implemented and scoped-validated |
+| Cooperative online ownership | [Registration and immutable lifecycle](docs/execution_domain_ownership.md) | Scheduler corroboration, original-owner invariance, explicit unknowns | Implemented for pinned cooperative guest |
+| Five conditional-direction organizations | [Production core](patches/stage2b/isolation_core.hh), generation-safe reset | 3,399 assertions and five-mode FS integration | Implemented; not complete predictor security |
+| Four-regime controlled characterization | [A/B/C/D matrix](docs/stage2c/README.md) | 66 accepted cases, matched work, replay/polarity | Aggregate-complete; detailed FS attribution deferred |
+| Matched replacement interaction | [LRU/SRRIP cells](docs/stage3a/README.md), [exact contrasts](docs/interaction_model/README.md) | Four accepted new cases and preserved LRU references | Measured descriptive interaction |
+| Isolation-aware adaptive L1I design | [Signals, state and security constraints](docs/mitigation_design/README.md) | No implementation or experimental validation | Proposed concept only |
+
 ## Computer architecture background
 
 An out-of-order CPU predicts branches, fetches, decodes and renames instructions, executes around dependencies and retires in order. Misprediction restores speculative state and redirects fetch; completed cache effects are not automatically undone. Tournament direction prediction combines per-PC local histories, local/global two-bit counters and a choice table. Local histories capture branch-specific patterns while global history captures recent outcomes across branches. Saturating counters trade responsiveness against hysteresis; the choice predictor learns which component is better.
@@ -216,6 +308,60 @@ The four cells determine an exact difference-in-differences. It is a compact way
 
 No predictive regression is fitted from four new cases. The decomposition can reconstruct an observed cell exactly without predicting an unobserved workload. Similarly, dividing cycle savings by miss savings would mix latency overlap, frontend bottlenecks and synchronization effects into a number that is not an identified miss penalty. The correct contribution is the measured contrast with transparent controls and limitations.
 
+## Architectural Insights and Lessons Learned
+
+### Rollback, lifetime and utility are separate architectural questions
+
+The intuitive expectation is that a squash removes the consequences of a bad path. The after-squash fill/eviction evidence shows why accepted memory work has a different lifetime from discarded instructions. The design consequence is to retain request ancestry and original ownership through delayed completion rather than erase them at recovery. The limitation is equally important: persistence alone does not establish a harmful performance effect.
+
+An associated intuition equates bad-path origin with useless data. Subsequent committed use on 92 lines shows that origin and utility differ. Displacement, useful reuse, bandwidth and causally avoidable misses therefore need separate accounting. This motivates conservative mixed/unknown classifications and separate reuse observations; it does not prove that the measured allocations were beneficial on balance.
+
+### Retention, switching and history geometry must be evaluated jointly
+
+Isolation might appear to impose only the cost of preventing sharing. B demonstrates modest computation-ROI improvements under private state, whereas A shows costs when reset discards compatible learned state. C remains expensive even at longer useful intervals, unlike A's shrinking reset overhead. The engineering consequence is to compare measured turn instructions, retention and actual patterns rather than model overhead solely as switches per second. These controlled cases do not determine a universal mode ranking or a causal penalty per switch.
+
+Equal table-entry budgets likewise do not imply equivalent capability: P2 changes history width, indexing context and per-domain retention. Logical bits, saved routing tags and non-user banks must all be counted explicitly. A physical implementation would additionally need banking, update and reset costs. The evidence supports transparent multidimensional comparisons, not an inference from entry count to area, power or timing.
+
+### Pressure, absolute gains and relative objectives can disagree
+
+High miss pressure intuitively suggests greater benefit from a better retention policy. C and D show why reuse opportunity and frontend constraints must also be considered: C has large miss reductions, while high-MPKI D is nearly insensitive in ROI cycles. Investigating reuse/refetch and fetch starvation is therefore more informative than selecting solely from MPKI. The present data do not prove which particular bottleneck explains D.
+
+Even when misses and absolute cycles improve, relative overhead can worsen. C's shared cell saves 7,055 cycles versus 5,260 for its isolated cell, while the reference denominator shrinks. A design objective must specify whether it minimizes absolute runtime, miss count or isolated-minus-shared cost. The measurements cannot be summarized as either universal success or failure of SRRIP: they improve different objectives by different amounts.
+
+### Joint contrasts and boundaries define the scientific question
+
+Independent component labels can suggest additive costs, but the nonzero four-cell interaction measures a departure from that simplifying decomposition at the observed point. Joint policy/predictor evaluation is therefore needed. This is a descriptive identity, not a regression that predicts unseen workloads or a model that assigns effects to individual events.
+
+The ROI/main sign reversal shows that a boundary changes the question. Equal arithmetic does not ensure identical kernel populations, synchronization timing or overlap, and outside-ROI subtraction is arithmetic rather than causal attribution. Report all relevant scopes before recommending a design. A proposed adaptive controller must then use online reuse, refetch, recovery and starvation signals while keeping the chosen isolation guarantee fixed. Controller metadata, transitions and cross-domain influence remain unvalidated implementation/security costs.
+
+## Simplifying Assumptions vs. Experimental Evidence
+
+These are useful simplifying intuitions challenged by specific controlled observations, not universal beliefs attributed to the research community.
+
+| Simplifying assumption | Observed counterexample | Implication | Evidence |
+|---|---|---|---|
+| All wrong-associated cache activity is harmful | 8,643 subsequent committed hit events on 92 lines | Origin, later utility and net causal effect differ | [Stage 1](docs/stage1/README.md) |
+| Predictor isolation always reduces performance | B middle ROI improves modestly for P2/P3 under both polarities | Sharing removal can offset other costs; main must still be measured | [Stage 2C](docs/stage2c/README.md) |
+| Longer intervals eliminate isolation cost | C retains substantial P1/P2/P3 costs across three regimes | Switching is not the only explanatory variable | [Stage 2C](docs/stage2c/README.md) |
+| Equal entries imply equivalent prediction capability | P2 narrows histories and changes per-domain organization | Compare geometry, information and retention, not entries alone | [Stage 2B](docs/stage2b/README.md) |
+| Higher miss pressure means greater policy sensitivity | D has ?142 MPKI but near-null ROI response | Reuse and frontend evidence are necessary | [Stage 3A](docs/stage3a/README.md) |
+| Fewer misses reduce relative isolation overhead | C misses fall while ROI overhead rises to 17.1840% | Absolute improvements and ratio changes are distinct | [Interaction analysis](docs/interaction_model/README.md) |
+| Predictor and policy costs always add independently | C ROI interaction is +1,795 cycles | Measure the combined setting and retain the remainder | [Exact model](docs/interaction_model/README.md) |
+| Computation ROI alone characterizes the full system | C interaction changes sign in main/end-to-end | Boundaries and non-ROI work must be explicit | [Scope decomposition](docs/interaction_model/README.md) |
+
+## Architectural Design Recommendations
+
+This is an evidence-bounded decision framework, not a validated adaptive selector or a universally best architecture.
+
+| Execution regime | Design consideration | Evidence | Qualification |
+|---|---|---|---|
+| Frequent switching, predictable branches | Consider retained private state rather than repeated useful-history loss | A's interval-dependent P1 overhead | Preserve required isolation; physical reset costs unmodeled |
+| Opposing shared-index patterns | Measure whether private conditional state reduces sharing effects | B's modest ROI benefits | Total-main costs can increase; direction-only causality unresolved |
+| History-sensitive execution | Preserve sufficient history geometry and test actual patterns | C's persistent/nonmonotonic contrasts | Entry partitioning is not informationally neutral |
+| Reuse-sensitive instruction behavior | Consider suitable insertion/replacement for absolute runtime | C's LRU/SRRIP misses and cycle gains | Measure isolation contrast separately; no universal policy ranking |
+| Heavy pressure, weak policy response | Investigate reuse opportunity and frontend constraints before choosing from MPKI | D's near-null response | Its cache footprint and frontend aliases are combined |
+| Security-constrained adaptation | Keep predictor guarantees fixed; adapt replacement only with protected accounting | [Proposed online controller](docs/mitigation_design/README.md) | Concept only; state, transitions and channels unresolved |
+
 ## 15. What the proposed adaptive architecture addresses
 
 C and D suggest that a controller should look beyond pressure alone. Candidate signals include committed-code reuse, refetch after eviction, fetch starvation and recovery activity, accumulated using original-owner information. The controller must use current/past online signals; final wrong-associated labels produced by offline analysis are not available at decision time. A slow epoch design with bounded state, minimum samples and hysteresis is a proposal for investigation, not a mechanism whose benefits were demonstrated here.
@@ -235,3 +381,6 @@ First, the project demonstrates that request-level speculative cache observation
 Second, original-owner conditional-direction routing and generation-safe temporal reset are implemented and component/integration validated within the cooperative single-context contract. This is a substantive architectural result, but its scope excludes shared targets, returns, indirect state and general Linux task identity. Third, the complete controlled matrix shows that interval, sharing and history geometry create distinct regimes; no universal isolation penalty or capacity ranking follows.
 
 Finally, the matched replacement pilot establishes that L1I replacement changes the measured predictor-isolation contrast and that its sign depends on execution scope. C benefits in absolute execution and instruction misses while relative ROI overhead increases; D shows that high miss pressure can coexist with negligible policy benefit. The supported conclusion is a controlled, boundary-aware interaction result. Representative applications, independent inputs, precise reset recovery, causal FS provenance, physical implementation costs and adaptive mitigation validation remain unresolved research objectives, not completed contributions.
+
+
+**What was built:** validated request-level observers, cooperative original-owner routing and five conditional-direction organizations with generation-safe reset. **What was demonstrated:** workload/interval-dependent aggregate isolation regimes and a matched interaction in which changing only L1I replacement changes the measured isolation contrast, with direction and magnitude depending on workload and execution boundary. **What remains open:** complete processor security, exact reset recovery, causal FS wrong-path cost, representative application interaction, physical implementation and adaptive mitigation validation. These distinctions are the final engineering and scientific takeaway, not a claim that a universal winning architecture was found.

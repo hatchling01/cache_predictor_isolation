@@ -1,5 +1,13 @@
 # Stage 1 — speculative cache instrumentation
 
+## Key Findings, Insights and Implications
+
+* Accepted fetch work can outlive recovery: the conservative subset has 175 fills and 51 evictions after matching squash.
+* Later committed hits show that bad-associated origin and eventual utility differ; they do not identify net benefit.
+* Explicit mixed/unknown categories and 93.9458% coverage bound the claim rather than manufacture exclusive wrong-path certainty.
+* Unfiltered replay validates the observed stream; it is not a causal filtered-cache counterfactual.
+
+
 **Validated request-level association, not causal pollution.** Aggregate counters cannot identify which predictions preceded a request or whether its instruction consumers eventually retired. Stable request/clone-parent IDs connect fetch ancestry to branch prediction, resolution, recovery, commit and discard. The observer records cache commands, MSHR allocation/merge, accepted lower transactions, fills, invalid allocations, valid evictions, invalidations and replacement touches/resets. Off/aggregate/trace modes separate equivalence, broad measurement and expensive provenance.
 
 ![Observed lifecycle](../figures/02_instrumentation.svg)
